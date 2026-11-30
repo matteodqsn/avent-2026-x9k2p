@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ton calendrier de l'Avent</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(180deg, #090d16 0%, #132238 55%, #1d3557 100%);
+      --card-locked: rgba(255, 255, 255, 0.06);
+      --card-unlocked: linear-gradient(145deg, #d62828, #9b1b1b);
+      --card-opened: rgba(255, 255, 255, 0.14);
+      --gold: #f4d35e;
+      --text: #fdfbf7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 3.5rem 1rem 8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ciel étoilé subtil */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 15% 12%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(2px 2px at 32% 24%, rgba(244, 211, 94, 0.8), transparent),
+        radial-gradient(1px 1px at 54% 10%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(2px 2px at 78% 18%, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(1.5px 1.5px at 88% 35%, rgba(244, 211, 94, 0.75), transparent),
+        radial-gradient(1.5px 1.5px at 22% 42%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(2px 2px at 67% 38%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 45% 48%, rgba(255, 255, 255, 0.65), transparent);
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; }
+      100% { opacity: 1; }
+    }
+
+    /* Neige animée */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Guirlande lumineuse en haut */
+    .garland {
+      position: fixed;
+      top: -6px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      pointer-events: none;
+      z-index: 10;
+      padding: 0 0.5rem;
+    }
+
+    .bulb {
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      position: relative;
+      animation: glow 2.2s infinite alternate;
+    }
+
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      width: 6px;
+      height: 5px;
+      background: #2b2d42;
+      border-radius: 2px;
+    }
+
+    .bulb:nth-child(3n+1) {
+      background: #f4d35e;
+      box-shadow: 0 4px 16px #f4d35e;
+      animation-delay: 0s;
+    }
+
+    .bulb:nth-child(3n+2) {
+      background: #e63946;
+      box-shadow: 0 4px 16px #e63946;
+      animation-delay: 0.7s;
+    }
+
+    .bulb:nth-child(3n) {
+      background: #fff3b0;
+      box-shadow: 0 4px 16px #fff3b0;
+      animation-delay: 1.4s;
+    }
+
+    @keyframes glow {
+      0% { opacity: 0.45; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    header, .grid {
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      text-align: center;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--gold);
+      text-shadow: 0 2px 14px rgba(244, 211, 94, 0.35);
+    }
+
+    header p {
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 1rem;
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .door {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(4px);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .door.locked {
+      background: var(--card-locked);
+      color: rgba(255, 255, 255, 0.45);
+      cursor: not-allowed;
+    }
+
+    .door.unlocked {
+      background: var(--card-unlocked);
+      color: #fff;
+      border: 1.5px solid var(--gold);
+      animation: pulse-door 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulse-door {
+      0%, 100% { box-shadow: 0 6px 18px rgba(214, 40, 40, 0.45); }
+      50% { box-shadow: 0 6px 26px rgba(244, 211, 94, 0.65); }
+    }
+
+    .door.unlocked:hover {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .door.opened {
+      background: var(--card-opened);
+      color: var(--gold);
+      border-color: rgba(244, 211, 94, 0.4);
+    }
+
+    .door .status {
+      font-size: 0.7rem;
+      font-weight: 400;
+      margin-top: 0.35rem;
+      opacity: 0.88;
+    }
+
+    /* Paysage hivernal en bas de page */
+    .landscape {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 115px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Fenêtre de surprise */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.8);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #fdfbf7;
+      color: #1e272e;
+      max-width: 480px;
+      width: 100%;
+      border-radius: 20px;
+      padding: 1.9rem;
+      position: relative;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      border: 2px solid var(--gold);
+      animation: pop 0.25s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #666;
+    }
+
+    .modal h2 {
+      color: #b81d24;
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+    }
+
+    .modal p {
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      white-space: pre-line;
+    }
+
+    .modal img {
+      max-width: 100%;
+      max-height: 260px;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      object-fit: cover;
+    }
+
+    .modal a.btn-link {
+      display: inline-block;
+      background: #b81d24;
+      color: #fff;
+      text-decoration: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      margin-top: 0.4rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      background: #1d3557;
+      border: 1px solid rgba(244, 211, 94, 0.5);
+      color: #fff;
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Guirlande lumineuse -->
+  <div class="garland" id="garland"></div>
+
+  <header>
+    <h1>24 jours avant Noël</h1>
+    <p>Une petite surprise chaque jour jusqu'au 24 décembre.</p>
+  </header>
+
+  <main class="grid" id="calendar-grid"></main>
+
+  <!-- Décor sapins et collines enneigées -->
+  <svg class="landscape" viewBox="0 0 1440 160" preserveAspectRatio="none">
+    <path fill="#0d1b2a" d="M0,95 C320,45 520,130 840,80 C1120,35 1280,110 1440,85 L1440,160 L0,160 Z"/>
+    <path fill="#162a45" d="M0,115 C280,145 640,70 980,120 C1200,145 1350,105 1440,115 L1440,160 L0,160 Z"/>
+    <!-- Sapins -->
+    <polygon fill="#09131f" points="90,115 110,45 130,115"/>
+    <polygon fill="#09131f" points="125,120 140,65 155,120"/>
+    <polygon fill="#09131f" points="310,125 328,60 346,125"/>
+    <polygon fill="#09131f" points="1080,120 1100,50 1120,120"/>
+    <polygon fill="#09131f" points="1290,115 1315,35 1340,115"/>
+    <polygon fill="#09131f" points="1335,120 1352,65 1369,120"/>
+    <!-- Neige au premier plan -->
+    <path fill="#e8f1f5" opacity="0.9" d="M0,138 C360,118 720,155 1080,132 C1260,120 1380,138 1440,134 L1440,160 L0,160 Z"/>
+  </svg>
+
+  <!-- Modale d'affichage -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal">
+      <button class="close-btn" id="close-modal">&times;</button>
+      <h2 id="modal-title"></h2>
+      <img id="modal-image" src="" alt="" style="display: none;">
+      <p id="modal-text"></p>
+      <a id="modal-link" class="btn-link" href="#" target="_blank" rel="noopener" style="display: none;"></a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Patience, ce n'est pas encore le bon jour !</div>
+
+  <script>
+    // Passe à true pour tester toutes les cases sur ton PC, remets false avant de mettre en ligne !
+    const MODE_TEST = false;
+
+    // Remplis ici au fur et à mesure (image et lien sont facultatifs)
+    const CONTENU_JOURS = {
+      1: {
+        titre: "1er décembre — C'est parti !",
+        texte: "Premier jour de décembre ! Petit mot doux pour lancer ce calendrier rien que pour toi.",
+        image: "", // Ex : "photo1.jpg" si la photo est dans le même dossier
+        lien: "",  // Ex : lien YouTube, Spotify, etc.
+        texteLien: "Écouter notre musique"
+      },
+      2: {
+        titre: "2 décembre",
+        texte: "Deuxième surprise...",
+        image: "",
+        lien: "",
+        texteLien: ""
+      }
+      // Ajoute 3: { ... }, 4: { ... }, etc. chaque soir
+    };
+
+    // Génération de la guirlande
+    const garland = document.getElementById("garland");
+    const nbAmpoules = Math.floor(window.innerWidth / 48);
+    for (let i = 0; i < nbAmpoules; i++) {
+      const bulb = document.createElement("div");
+      bulb.className = "bulb";
+      garland.appendChild(bulb);
+    }
+
+    // Logique du calendrier
+    const grid = document.getElementById("calendar-grid");
+    const backdrop = document.getElementById("modal-backdrop");
+    const closeModalBtn = document.getElementById("close-modal");
+    const toast = document.getElementById("toast");
+
+    const maintenant = new Date();
+    const annee = maintenant.getFullYear();
+    const mois = maintenant.getMonth(); // 11 = décembre en JavaScript
+    const jourActuel = maintenant.getDate();
+
+    const casesOuvertes = JSON.parse(localStorage.getItem("avent_2026_ouverts") || "[]");
+
+    function estDebloque(jour) {
+      if (MODE_TEST) return true;
+      if (annee > 2026) return true;
+      return annee === 2026 && mois === 11 && jourActuel >= jour;
+    }
+
+    function afficherToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function ouvrirCase(jour, element) {
+      const contenu = CONTENU_JOURS[jour] || {
+        titre: `${jour} décembre`,
+        texte: "Surprise en cours de préparation..."
+      };
+
+      document.getElementById("modal-title").textContent = contenu.titre;
+      document.getElementById("modal-text").textContent = contenu.texte;
+
+      const imgEl = document.getElementById("modal-image");
+      if (contenu.image) {
+        imgEl.src = contenu.image;
+        imgEl.style.display = "block";
+      } else {
+        imgEl.style.display = "none";
+      }
+
+      const linkEl = document.getElementById("modal-link");
+      if (contenu.lien) {
+        linkEl.href = contenu.lien;
+        linkEl.textContent = contenu.texteLien || "Ouvrir la surprise";
+        linkEl.style.display = "inline-block";
+      } else {
+        linkEl.style.display = "none";
+      }
+
+      backdrop.classList.add("active");
+
+      if (!casesOuvertes.includes(jour)) {
+        casesOuvertes.push(jour);
+        localStorage.setItem("avent_2026_ouverts", JSON.stringify(casesOuvertes));
+        element.classList.remove("unlocked");
+        element.classList.add("opened");
+        element.querySelector(".status").textContent = "Ouvert";
+      }
+    }
+
+    for (let jour = 1; jour <= 24; jour++) {
+      const door = document.createElement("div");
+      const debloque = estDebloque(jour);
+      const dejaOuvert = casesOuvertes.includes(jour);
+
+      door.className = "door " + (debloque ? (dejaOuvert ? "opened" : "unlocked") : "locked");
+      door.innerHTML = `
+        <span>${jour}</span>
+        <span class="status">${debloque ? (dejaOuvert ? "Ouvert" : "À ouvrir") : "Verrouillé"}</span>
+      `;
+
+      door.addEventListener("click", () => {
+        if (debloque) {
+          ouvrirCase(jour, door);
+        } else {
+          afficherToast(`Patience, rendez-vous le ${jour} décembre !`);
+        }
+      });
+
+      grid.appendChild(door);
+    }
+
+    closeModalBtn.addEventListener("click", () => backdrop.classList.remove("active"));
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) backdrop.classList.remove("active");
+    });
+
+    // Animation des flocons de neige
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const flocons = Array.from({ length: 75 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.8 + 1,
+      speedY: Math.random() * 1.1 + 0.4,
+      speedX: Math.random() * 0.6 - 0.3,
+      opacity: Math.random() * 0.6 + 0.3
+    }));
+
+    function animerNeige() {
+      ctx.clearRect(0, 0, width, height);
+      for (const f of flocons) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+        ctx.fill();
+
+        f.y += f.speedY;
+        f.x += f.speedX;
+
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width) f.x = 0;
+        if (f.x < 0) f.x = width;
+      }
+      requestAnimationFrame(animerNeige);
+    }
+
+    animerNeige();
+  </script>
+</body>
+</html>
