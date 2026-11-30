@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Le quiz de Mattéo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #f5efe6;
+      --card-cream: #fdf9f1;
+      --green-locked: #24543d;
+      --green-soft: #dcebe2;
+      --red-today: #a81c1c;
+      --red-soft: #f7dada;
+      --gold: #c8a24a;
+      --ink: #2c221e;
+      --ink-muted: #7a6b60;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(rgba(44, 34, 30, 0.045) 1px, transparent 0);
+      background-size: 20px 20px;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 3rem;
+    }
+
+    .top-ribbon {
+      width: 100%;
+      height: 8px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #a81c1c 0px,
+        #a81c1c 9px,
+        #f5efe6 9px,
+        #f5efe6 18px,
+        #24543d 18px,
+        #24543d 27px,
+        #f5efe6 27px,
+        #f5efe6 36px
+      );
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      padding: 1rem 0.9rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+
+    .top-nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .back-link {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(44, 34, 30, 0.12);
+    }
+
+    .score-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green-locked);
+      background: var(--green-soft);
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      display: none;
+    }
+
+    /* Carte principale */
+    .card-frame {
+      width: 100%;
+      background: var(--card-cream);
+      border-radius: 14px;
+      padding: 7px;
+      background-image: repeating-linear-gradient(
+        45deg,
+        #a81c1c 0px,
+        #a81c1c 10px,
+        #fdf9f1 10px,
+        #fdf9f1 20px,
+        #24543d 20px,
+        #24543d 30px,
+        #fdf9f1 30px,
+        #fdf9f1 40px
+      );
+      box-shadow: 0 14px 36px rgba(44, 34, 30, 0.12);
+    }
+
+    .card-inner {
+      background: var(--card-cream);
+      border-radius: 9px;
+      padding: 1.6rem 1.25rem;
+    }
+
+    /* Écran d'accueil */
+    .welcome-screen {
+      text-align: center;
+      padding: 1.5rem 0.5rem;
+    }
+
+    .kicker {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .welcome-title {
+      font-family: "Great Vibes", cursive;
+      font-size: 2.85rem;
+      font-weight: 400;
+      color: var(--red-today);
+      line-height: 1.1;
+      margin-bottom: 0.9rem;
+    }
+
+    .welcome-sub {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.25rem;
+      line-height: 1.45;
+      color: var(--ink);
+      margin-bottom: 1.8rem;
+    }
+
+    .btn-main {
+      display: inline-block;
+      background: var(--green-locked);
+      color: #fffaf0;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(36, 84, 61, 0.25);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-main:active {
+      transform: scale(0.98);
+    }
+
+    .btn-full {
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    /* Écran question */
+    .quiz-screen {
+      display: none;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+    }
+
+    .q-step {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red-today);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 5px;
+      background: #e9dfd1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--green-locked);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Options QCM */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid rgba(44, 34, 30, 0.18);
+      border-radius: 9px;
+      padding: 0.85rem 1rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--red-today);
+      background: #fffaf4;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green-locked);
+      color: var(--green-locked);
+    }
+
+    .option-btn.wrong {
+      background: var(--red-soft);
+      border-color: var(--red-today);
+      color: var(--red-today);
+    }
+
+    /* Classement 1 à 4 */
+    .rank-hint {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .rank-item {
+      background: #ffffff;
+      border: 1.5px solid rgba(44, 34, 30, 0.18);
+      border-radius: 9px;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .rank-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--red-today);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rank-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .rank-arrows {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .arrow-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid rgba(44, 34, 30, 0.2);
+      background: #f5efe6;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .arrow-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    /* Cases à cocher (Q7) */
+    .checkbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .checkbox-item {
+      background: #ffffff;
+      border: 1.5px solid rgba(44, 34, 30, 0.18);
+      border-radius: 9px;
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      font-size: 0.94rem;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .checkbox-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green-locked);
+      cursor: pointer;
+    }
+
+    .checkbox-item.checked {
+      border-color: var(--green-locked);
+      background: #f3f9f5;
+    }
+
+    .checkbox-item.wrong-box {
+      border-color: var(--red-today);
+      background: var(--red-soft);
+      color: var(--red-today);
+    }
+
+    /* Jauge / Échelle (Q8) */
+    .slider-box {
+      background: #ffffff;
+      border: 1.5px solid rgba(44, 34, 30, 0.16);
+      border-radius: 10px;
+      padding: 1.2rem 1rem;
+      text-align: center;
+    }
+
+    .slider-value {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--red-today);
+      margin-bottom: 0.85rem;
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--red-today);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* Encadré de réponse / anecdote */
+    .feedback-box {
+      display: none;
+      margin-top: 1.15rem;
+      padding: 0.95rem 1rem;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .feedback-box.good {
+      display: block;
+      background: var(--green-soft);
+      border: 1.5px solid var(--green-locked);
+      color: #193c2b;
+    }
+
+    .feedback-box.bad {
+      display: block;
+      background: var(--red-soft);
+      border: 1.5px solid var(--red-today);
+      color: #6b1111;
+    }
+
+    .feedback-status {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .feedback-msg {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+
+    .feedback-extra {
+      font-size: 0.78rem;
+      margin-top: 0.35rem;
+      opacity: 0.85;
+    }
+
+    .btn-next {
+      display: none;
+      width: 100%;
+      margin-top: 0.95rem;
+      background: var(--red-today);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Écran final */
+    .end-screen {
+      display: none;
+      text-align: center;
+      padding: 1rem 0.3rem;
+    }
+
+    .end-score {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--green-locked);
+      margin: 0.4rem 0 0.8rem;
+    }
+
+    .end-msg {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.25rem;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 1.6rem;
+    }
+
+    .end-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid rgba(44, 34, 30, 0.25);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-ribbon"></div>
+
+  <div class="container">
+    <div class="top-nav">
+      <a href="index.html" class="back-link">← Calendrier</a>
+      <span class="score-pill" id="score-pill">Score : 0</span>
+    </div>
+
+    <div class="card-frame">
+      <div class="card-inner">
+
+        <!-- 1. Écran d'accueil -->
+        <div class="welcome-screen" id="welcome-screen">
+          <div class="kicker">Surprise du 4 décembre</div>
+          <h1 class="welcome-title">Bienvenue sur le quiz de Mattéo</h1>
+          <p class="welcome-sub">
+            Huit questions pour vérifier si tu connais vraiment ton copain par cœur.<br>
+            Prête à relever le défi ?
+          </p>
+          <button class="btn-main" id="btn-start">Commencer le quiz</button>
+        </div>
+
+        <!-- 2. Écran des questions -->
+        <div class="quiz-screen" id="quiz-screen">
+          <div class="progress-header">
+            <span class="q-step" id="q-step">Question 1 / 8</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+
+          <h2 class="question-text" id="question-text"></h2>
+          <div id="interaction-zone"></div>
+
+          <div class="feedback-box" id="feedback-box">
+            <div class="feedback-status" id="feedback-status"></div>
+            <div class="feedback-msg" id="feedback-msg"></div>
+            <div class="feedback-extra" id="feedback-extra"></div>
+          </div>
+
+          <button class="btn-next" id="btn-next">Question suivante →</button>
+        </div>
+
+        <!-- 3. Écran final -->
+        <div class="end-screen" id="end-screen">
+          <div class="kicker">Verdict final</div>
+          <h2 class="welcome-title" style="font-size: 2.4rem;">Quiz terminé !</h2>
+          <div class="end-score" id="end-score">0 / 8</div>
+          <p class="end-msg" id="end-msg"></p>
+          <div class="end-actions">
+            <a href="index.html" class="btn-main" style="text-decoration: none;">Retourner au calendrier</a>
+            <button class="btn-outline" id="btn-restart">Recommencer le quiz</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        type: "qcm",
+        question: "Quel est le poids de Mattéo ?",
+        options: ["60 kg", "62 kg", "64 kg"],
+        correctIndex: 1,
+        goodMsg: "Bravo t'as vu juste !",
+        badMsg: "Dommage que tu ne puisses pas mesurer une masse avec tes doigts"
+      },
+      {
+        type: "rank",
+        question: "Classe ces chats de celle que j'aime le plus à celle que j'aime le moins.",
+        items: ["Chanelle", "Ava", "Willo", "Ully"],
+        alwaysFalse: true,
+        badMsg: "Tu me prends pour un monstre ? On ne fait pas de différence parmi les chats !!"
+      },
+      {
+        type: "qcm",
+        question: "Lors d'une journée type de stage, combien de cafés Mattéo buvait-il ?",
+        options: ["2", "3", "4"],
+        correctIndex: 1,
+        goodMsg: "Tu connais bien ton buveur de café",
+        badMsg: "Quelle indignité, tu ne me connais pas en fait !"
+      },
+      {
+        type: "qcm",
+        question: "Dans le terme GPM, Mattéo préfère-t-il le P ou le M ?",
+        options: ["P", "M"],
+        correctIndex: 0,
+        goodMsg: "Eh oue je suis un physicien moi",
+        badMsg: "Tu crois que j'étais fan des cours d'Henri Francillette ?"
+      },
+      {
+        type: "qcm",
+        question: "Quel métier Mattéo compte exercer après son burnout ?",
+        options: ["Cuisinier", "Patouneur", "Dresseur de chats"],
+        correctIndex: 0,
+        goodMsg: "Hâte du burnout pour ouvrir notre resto",
+        badMsg: "Tu ne mérites plus que je cuisine pour toi"
+      },
+      {
+        type: "qcm",
+        question: "Combien d'heures Mattéo a-t-il perdu dans LoL ?",
+        options: ["3 000", "5 000", "7 000"],
+        correctIndex: 2,
+        goodMsg: "Ça représente 300 jours de jeu, presque 10 mois c'est fou nan ?",
+        badMsg: "Tu ne me connais tellement pas que ça mérite que je retourne y jouer"
+      },
+      {
+        type: "checkbox",
+        question: "Quel.s semestre.s a-t-il validé lors de ces deux premières années à l'INSA ?",
+        options: ["S1", "S2", "S3", "S4"],
+        goodMsg: "Eheh j'ai tout donné pour être dans ta promo",
+        badMsg: "Si j'avais su je n'aurais pas fait tant d'effort pour être dans ta promo"
+      },
+      {
+        type: "slider",
+        question: "Quelle est la taille du pénis convenable de Mattéo à 0,5 cm près ?",
+        min: 10,
+        max: 22,
+        step: 0.5,
+        initial: 13.5,
+        goodMin: 15,
+        goodMax: 16,
+        goodMsg: "Comment tu sais ça ? T'as mesuré avec tes doigts ??",
+        badMsg: "Faut savoir de quoi on parle avant de dire qu'il n'est que convenable"
+      }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+    let answered = false;
+
+    const welcomeScreen = document.getElementById("welcome-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const endScreen = document.getElementById("end-screen");
+    const scorePill = document.getElementById("score-pill");
+
+    const qStepEl = document.getElementById("q-step");
+    const progressFillEl = document.getElementById("progress-fill");
+    const questionTextEl = document.getElementById("question-text");
+    const interactionZone = document.getElementById("interaction-zone");
+
+    const feedbackBox = document.getElementById("feedback-box");
+    const feedbackStatus = document.getElementById("feedback-status");
+    const feedbackMsg = document.getElementById("feedback-msg");
+    const feedbackExtra = document.getElementById("feedback-extra");
+    const btnNext = document.getElementById("btn-next");
+
+    document.getElementById("btn-start").addEventListener("click", startQuiz);
+    document.getElementById("btn-restart").addEventListener("click", startQuiz);
+
+    btnNext.addEventListener("click", () => {
+      currentIdx++;
+      if (currentIdx < QUESTIONS.length) {
+        renderQuestion();
+      } else {
+        showEndScreen();
+      }
+    });
+
+    function startQuiz() {
+      currentIdx = 0;
+      score = 0;
+      updateScorePill();
+      welcomeScreen.style.display = "none";
+      endScreen.style.display = "none";
+      quizScreen.style.display = "block";
+      scorePill.style.display = "inline-block";
+      renderQuestion();
+    }
+
+    function updateScorePill() {
+      scorePill.textContent = `Score : ${score}`;
+    }
+
+    function showFeedback(isCorrect, message, extraText = "") {
+      answered = true;
+      if (isCorrect) {
+        score++;
+        updateScorePill();
+      }
+
+      feedbackBox.className = "feedback-box " + (isCorrect ? "good" : "bad");
+      feedbackStatus.textContent = isCorrect ? "Bonne réponse" : "Mauvaise réponse";
+      feedbackMsg.textContent = message;
+      feedbackExtra.textContent = extraText;
+      feedbackExtra.style.display = extraText ? "block" : "none";
+
+      btnNext.textContent = currentIdx === QUESTIONS.length - 1
+        ? "Voir mon résultat →"
+        : "Question suivante →";
+      btnNext.style.display = "block";
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const q = QUESTIONS[currentIdx];
+
+      qStepEl.textContent = `Question ${currentIdx + 1} / ${QUESTIONS.length}`;
+      progressFillEl.style.width = `${((currentIdx + 1) / QUESTIONS.length) * 100}%`;
+      questionTextEl.textContent = q.question;
+
+      interactionZone.innerHTML = "";
+      feedbackBox.className = "feedback-box";
+      feedbackBox.style.display = "none";
+      btnNext.style.display = "none";
+
+      if (q.type === "qcm") renderQCM(q);
+      if (q.type === "rank") renderRank(q);
+      if (q.type === "checkbox") renderCheckbox(q);
+      if (q.type === "slider") renderSlider(q);
+    }
+
+    // Type 1 : QCM
+    function renderQCM(q) {
+      const list = document.createElement("div");
+      list.className = "options-list";
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+
+        btn.addEventListener("click", () => {
+          if (answered) return;
+          const allBtns = list.querySelectorAll(".option-btn");
+          allBtns.forEach((b) => (b.disabled = true));
+
+          const isCorrect = idx === q.correctIndex;
+          if (isCorrect) {
+            btn.classList.add("correct");
+            showFeedback(true, q.goodMsg);
+          } else {
+            btn.classList.add("wrong");
+            allBtns[q.correctIndex].classList.add("correct");
+            showFeedback(false, q.badMsg);
+          }
+        });
+
+        list.appendChild(btn);
+      });
+
+      interactionZone.appendChild(list);
+    }
+
+    // Type 2 : Classement 1 à 4
+    function renderRank(q) {
+      let currentOrder = [...q.items];
+
+      const hint = document.createElement("p");
+      hint.className = "rank-hint";
+      hint.textContent = "Utilise les flèches pour ordonner du 1er au 4e :";
+      interactionZone.appendChild(hint);
+
+      const list = document.createElement("div");
+      list.className = "rank-list";
+      interactionZone.appendChild(list);
+
+      const validateBtn = document.createElement("button");
+      validateBtn.className = "btn-main btn-full";
+      validateBtn.textContent = "Valider mon classement";
+      interactionZone.appendChild(validateBtn);
+
+      function drawList(locked = false) {
+        list.innerHTML = "";
+        currentOrder.forEach((name, idx) => {
+          const row = document.createElement("div");
+          row.className = "rank-item";
+
+          const left = document.createElement("div");
+          left.className = "rank-left";
+          left.innerHTML = `<span class="rank-badge">${idx + 1}</span><span class="rank-name">${name}</span>`;
+
+          const arrows = document.createElement("div");
+          arrows.className = "rank-arrows";
+
+          const upBtn = document.createElement("button");
+          upBtn.className = "arrow-btn";
+          upBtn.textContent = "↑";
+          upBtn.disabled = locked || idx === 0;
+          upBtn.addEventListener("click", () => {
+            [currentOrder[idx - 1], currentOrder[idx]] = [currentOrder[idx], currentOrder[idx - 1]];
+            drawList(false);
+          });
+
+          const downBtn = document.createElement("button");
+          downBtn.className = "arrow-btn";
+          downBtn.textContent = "↓";
+          downBtn.disabled = locked || idx === currentOrder.length - 1;
+          downBtn.addEventListener("click", () => {
+            [currentOrder[idx + 1], currentOrder[idx]] = [currentOrder[idx], currentOrder[idx + 1]];
+            drawList(false);
+          });
+
+          arrows.appendChild(upBtn);
+          arrows.appendChild(downBtn);
+          row.appendChild(left);
+          row.appendChild(arrows);
+          list.appendChild(row);
+        });
+      }
+
+      drawList(false);
+
+      validateBtn.addEventListener("click", () => {
+        if (answered) return;
+        validateBtn.style.display = "none";
+        drawList(true);
+        showFeedback(false, q.badMsg);
+      });
+    }
+
+    // Type 3 : Cases à cocher (aucune bonne réponse)
+    function renderCheckbox(q) {
+      const list = document.createElement("div");
+      list.className = "checkbox-list";
+
+      const inputs = [];
+      const labels = [];
+
+      q.options.forEach((opt) => {
+        const label = document.createElement("label");
+        label.className = "checkbox-item";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = opt;
+
+        cb.addEventListener("change", () => {
+          label.classList.toggle("checked", cb.checked);
+        });
+
+        const span = document.createElement("span");
+        span.textContent = opt;
+
+        label.appendChild(cb);
+        label.appendChild(span);
+        list.appendChild(label);
+
+        inputs.push(cb);
+        labels.push(label);
+      });
+
+      interactionZone.appendChild(list);
+
+      const validateBtn = document.createElement("button");
+      validateBtn.className = "btn-main btn-full";
+      validateBtn.textContent = "Valider ma sélection";
+      interactionZone.appendChild(validateBtn);
+
+      validateBtn.addEventListener("click", () => {
+        if (answered) return;
+        validateBtn.style.display = "none";
+        inputs.forEach((cb) => (cb.disabled = true));
+
+        const checkedCount = inputs.filter((cb) => cb.checked).length;
+        const isCorrect = checkedCount === 0;
+
+        if (isCorrect) {
+          showFeedback(true, q.goodMsg);
+        } else {
+          inputs.forEach((cb, i) => {
+            if (cb.checked) labels[i].classList.add("wrong-box");
+          });
+          showFeedback(false, q.badMsg, "Réponse attendue : aucune case cochée !");
+        }
+      });
+    }
+
+    // Type 4 : Jauge / Échelle graduée
+    function renderSlider(q) {
+      const box = document.createElement("div");
+      box.className = "slider-box";
+
+      const valDisplay = document.createElement("div");
+      valDisplay.className = "slider-value";
+      valDisplay.textContent = `${q.initial.toFixed(1).replace(".", ",")} cm`;
+
+      const slider = document.createElement("input");
+      slider.type = "range";
+      slider.className = "range-input";
+      slider.min = q.min;
+      slider.max = q.max;
+      slider.step = q.step;
+      slider.value = q.initial;
+
+      slider.addEventListener("input", () => {
+        const v = parseFloat(slider.value);
+        valDisplay.textContent = `${v.toFixed(1).replace(".", ",")} cm`;
+      });
+
+      const scale = document.createElement("div");
+      scale.className = "slider-scale";
+      scale.innerHTML = `<span>${q.min} cm</span><span>16 cm</span><span>${q.max} cm</span>`;
+
+      box.appendChild(valDisplay);
+      box.appendChild(slider);
+      box.appendChild(scale);
+      interactionZone.appendChild(box);
+
+      const validateBtn = document.createElement("button");
+      validateBtn.className = "btn-main btn-full";
+      validateBtn.textContent = "Valider cette mesure";
+      interactionZone.appendChild(validateBtn);
+
+      validateBtn.addEventListener("click", () => {
+        if (answered) return;
+        validateBtn.style.display = "none";
+        slider.disabled = true;
+
+        const chosen = parseFloat(slider.value);
+        const isCorrect = chosen >= q.goodMin && chosen <= q.goodMax;
+
+        if (isCorrect) {
+          showFeedback(true, q.goodMsg);
+        } else {
+          showFeedback(false, q.badMsg, "La mesure officielle est de 15,5 cm.");
+        }
+      });
+    }
+
+    function showEndScreen() {
+      quizScreen.style.display = "none";
+      endScreen.style.display = "block";
+      document.getElementById("end-score").textContent = `${score} / ${QUESTIONS.length}`;
+
+      let msg = "";
+      if (score >= 7) {
+        msg = "Score parfait (puisque personne ne peut classer nos chats) ! Tu connais ton Mattéo sur le bout des doigts ♥";
+      } else if (score >= 5) {
+        msg = "Pas mal du tout ! Quelques petits détails à revoir, mais tu connais déjà très bien ton amoureux.";
+      } else {
+        msg = "Aïe aïe aïe... Une séance de rattrapage intensive s'impose dès nos retrouvailles !";
+      }
+      document.getElementById("end-msg").textContent = msg;
+    }
+  </script>
+</body>
+</html>
