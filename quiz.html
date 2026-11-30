@@ -176,7 +176,7 @@
 
     .btn-full {
       width: 100%;
-      margin-top: 1rem;
+      margin-top: 1.1rem;
     }
 
     /* Écran question */
@@ -412,64 +412,108 @@
       margin-top: 0.5rem;
     }
 
-    /* Encadré de réponse / anecdote */
-    .feedback-box {
+    /* Pop-up de réponse entre deux questions */
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 21, 17, 0.74);
+      backdrop-filter: blur(4px);
       display: none;
-      margin-top: 1.15rem;
-      padding: 0.95rem 1rem;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 100;
+    }
+
+    .popup-backdrop.active {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .popup-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card-cream);
+      border-radius: 14px;
+      padding: 7px;
+      background-image: repeating-linear-gradient(
+        45deg,
+        #a81c1c 0px,
+        #a81c1c 10px,
+        #fdf9f1 10px,
+        #fdf9f1 20px,
+        #24543d 20px,
+        #24543d 30px,
+        #fdf9f1 30px,
+        #fdf9f1 40px
+      );
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      animation: popScale 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    }
+
+    .popup-inner {
+      background: var(--card-cream);
       border-radius: 9px;
-      font-size: 0.9rem;
-      line-height: 1.45;
-      animation: fadeIn 0.22s ease;
+      padding: 1.65rem 1.35rem;
+      text-align: center;
     }
 
-    .feedback-box.good {
-      display: block;
-      background: var(--green-soft);
-      border: 1.5px solid var(--green-locked);
-      color: #193c2b;
-    }
-
-    .feedback-box.bad {
-      display: block;
-      background: var(--red-soft);
-      border: 1.5px solid var(--red-today);
-      color: #6b1111;
-    }
-
-    .feedback-status {
+    .popup-badge {
+      display: inline-block;
       font-size: 0.68rem;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 0.25rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
     }
 
-    .feedback-msg {
+    .popup-badge.good {
+      background: var(--green-soft);
+      color: var(--green-locked);
+      border: 1px solid rgba(36, 84, 61, 0.3);
+    }
+
+    .popup-badge.bad {
+      background: var(--red-soft);
+      color: var(--red-today);
+      border: 1px solid rgba(168, 28, 28, 0.3);
+    }
+
+    .popup-msg {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.18rem;
-      font-weight: 600;
-    }
-
-    .feedback-extra {
-      font-size: 0.78rem;
-      margin-top: 0.35rem;
-      opacity: 0.85;
-    }
-
-    .btn-next {
-      display: none;
-      width: 100%;
-      margin-top: 0.95rem;
-      background: var(--red-today);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 1.45rem;
       font-weight: 700;
-      padding: 0.8rem 1rem;
+      line-height: 1.38;
+      color: var(--ink);
+      margin-bottom: 0.65rem;
+    }
+
+    .popup-extra {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .btn-popup-next {
+      width: 100%;
+      margin-top: 0.5rem;
+      background: var(--green-locked);
+      color: #fffaf0;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.85rem 1rem;
       border-radius: 8px;
       border: none;
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(36, 84, 61, 0.25);
+    }
+
+    .btn-popup-next.bad-btn {
+      background: var(--red-today);
+      box-shadow: 0 6px 16px rgba(168, 28, 28, 0.25);
     }
 
     /* Écran final */
@@ -514,8 +558,13 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popScale {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
     }
   </style>
 </head>
@@ -554,14 +603,6 @@
 
           <h2 class="question-text" id="question-text"></h2>
           <div id="interaction-zone"></div>
-
-          <div class="feedback-box" id="feedback-box">
-            <div class="feedback-status" id="feedback-status"></div>
-            <div class="feedback-msg" id="feedback-msg"></div>
-            <div class="feedback-extra" id="feedback-extra"></div>
-          </div>
-
-          <button class="btn-next" id="btn-next">Question suivante →</button>
         </div>
 
         <!-- 3. Écran final -->
@@ -576,6 +617,18 @@
           </div>
         </div>
 
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up de réponse -->
+  <div class="popup-backdrop" id="feedback-popup">
+    <div class="popup-card">
+      <div class="popup-inner">
+        <div class="popup-badge" id="popup-badge"></div>
+        <div class="popup-msg" id="popup-msg"></div>
+        <div class="popup-extra" id="popup-extra"></div>
+        <button class="btn-popup-next" id="btn-next">Question suivante →</button>
       </div>
     </div>
   </div>
@@ -664,16 +717,17 @@
     const questionTextEl = document.getElementById("question-text");
     const interactionZone = document.getElementById("interaction-zone");
 
-    const feedbackBox = document.getElementById("feedback-box");
-    const feedbackStatus = document.getElementById("feedback-status");
-    const feedbackMsg = document.getElementById("feedback-msg");
-    const feedbackExtra = document.getElementById("feedback-extra");
+    const feedbackPopup = document.getElementById("feedback-popup");
+    const popupBadge = document.getElementById("popup-badge");
+    const popupMsg = document.getElementById("popup-msg");
+    const popupExtra = document.getElementById("popup-extra");
     const btnNext = document.getElementById("btn-next");
 
     document.getElementById("btn-start").addEventListener("click", startQuiz);
     document.getElementById("btn-restart").addEventListener("click", startQuiz);
 
     btnNext.addEventListener("click", () => {
+      feedbackPopup.classList.remove("active");
       currentIdx++;
       if (currentIdx < QUESTIONS.length) {
         renderQuestion();
@@ -686,6 +740,7 @@
       currentIdx = 0;
       score = 0;
       updateScorePill();
+      feedbackPopup.classList.remove("active");
       welcomeScreen.style.display = "none";
       endScreen.style.display = "none";
       quizScreen.style.display = "block";
@@ -704,16 +759,19 @@
         updateScorePill();
       }
 
-      feedbackBox.className = "feedback-box " + (isCorrect ? "good" : "bad");
-      feedbackStatus.textContent = isCorrect ? "Bonne réponse" : "Mauvaise réponse";
-      feedbackMsg.textContent = message;
-      feedbackExtra.textContent = extraText;
-      feedbackExtra.style.display = extraText ? "block" : "none";
+      popupBadge.className = "popup-badge " + (isCorrect ? "good" : "bad");
+      popupBadge.textContent = isCorrect ? "Bonne réponse" : "Mauvaise réponse";
+      popupMsg.textContent = message;
 
+      popupExtra.textContent = extraText;
+      popupExtra.style.display = extraText ? "block" : "none";
+
+      btnNext.className = "btn-popup-next" + (isCorrect ? "" : " bad-btn");
       btnNext.textContent = currentIdx === QUESTIONS.length - 1
         ? "Voir mon résultat →"
         : "Question suivante →";
-      btnNext.style.display = "block";
+
+      feedbackPopup.classList.add("active");
     }
 
     function renderQuestion() {
@@ -725,9 +783,7 @@
       questionTextEl.textContent = q.question;
 
       interactionZone.innerHTML = "";
-      feedbackBox.className = "feedback-box";
-      feedbackBox.style.display = "none";
-      btnNext.style.display = "none";
+      feedbackPopup.classList.remove("active");
 
       if (q.type === "qcm") renderQCM(q);
       if (q.type === "rank") renderRank(q);
