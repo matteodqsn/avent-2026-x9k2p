@@ -4,15 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Ton calendrier de l'Avent</title>
+  <title>24 enveloppes avant Noël</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-gradient: linear-gradient(180deg, #090d16 0%, #132238 55%, #1d3557 100%);
-      --card-locked: rgba(255, 255, 255, 0.06);
-      --card-unlocked: linear-gradient(145deg, #d62828, #9b1b1b);
-      --card-opened: rgba(255, 255, 255, 0.14);
-      --gold: #f4d35e;
-      --text: #fdfbf7;
+      --bg-paper: #f6f1e7;
+      --paper-card: #efe6d5;
+      --green-locked: #1e4633;
+      --green-border: #143123;
+      --red-ready: #9e2a2b;
+      --gold: #c9a24d;
+      --gold-light: #e6c77b;
+      --ink: #2c241e;
+      --ink-muted: #6e5f52;
     }
 
     * {
@@ -22,289 +28,474 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-gradient);
-      color: var(--text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(rgba(44, 36, 30, 0.06) 1px, transparent 0);
+      background-size: 22px 22px;
+      color: var(--ink);
       min-height: 100vh;
-      padding: 3.5rem 1rem 8rem;
+      padding: 2.2rem 1rem 4rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Ciel étoilé subtil */
-    .stars {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background-image:
-        radial-gradient(1.5px 1.5px at 15% 12%, rgba(255, 255, 255, 0.85), transparent),
-        radial-gradient(2px 2px at 32% 24%, rgba(244, 211, 94, 0.8), transparent),
-        radial-gradient(1px 1px at 54% 10%, rgba(255, 255, 255, 0.7), transparent),
-        radial-gradient(2px 2px at 78% 18%, rgba(255, 255, 255, 0.9), transparent),
-        radial-gradient(1.5px 1.5px at 88% 35%, rgba(244, 211, 94, 0.75), transparent),
-        radial-gradient(1.5px 1.5px at 22% 42%, rgba(255, 255, 255, 0.6), transparent),
-        radial-gradient(2px 2px at 67% 38%, rgba(255, 255, 255, 0.8), transparent),
-        radial-gradient(1px 1px at 45% 48%, rgba(255, 255, 255, 0.65), transparent);
-      animation: twinkle 4s ease-in-out infinite alternate;
-    }
-
-    @keyframes twinkle {
-      0% { opacity: 0.45; }
-      100% { opacity: 1; }
-    }
-
-    /* Neige animée */
-    #snow-canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* Guirlande lumineuse en haut */
-    .garland {
-      position: fixed;
-      top: -6px;
-      left: 0;
-      width: 100%;
-      display: flex;
-      justify-content: space-around;
-      pointer-events: none;
-      z-index: 10;
-      padding: 0 0.5rem;
-    }
-
-    .bulb {
-      width: 12px;
-      height: 18px;
-      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
-      position: relative;
-      animation: glow 2.2s infinite alternate;
-    }
-
-    .bulb::before {
-      content: "";
-      position: absolute;
-      top: -4px;
-      left: 3px;
-      width: 6px;
-      height: 5px;
-      background: #2b2d42;
-      border-radius: 2px;
-    }
-
-    .bulb:nth-child(3n+1) {
-      background: #f4d35e;
-      box-shadow: 0 4px 16px #f4d35e;
-      animation-delay: 0s;
-    }
-
-    .bulb:nth-child(3n+2) {
-      background: #e63946;
-      box-shadow: 0 4px 16px #e63946;
-      animation-delay: 0.7s;
-    }
-
-    .bulb:nth-child(3n) {
-      background: #fff3b0;
-      box-shadow: 0 4px 16px #fff3b0;
-      animation-delay: 1.4s;
-    }
-
-    @keyframes glow {
-      0% { opacity: 0.45; transform: scale(0.95); }
-      100% { opacity: 1; transform: scale(1.06); }
-    }
-
-    header, .grid {
-      position: relative;
-      z-index: 2;
     }
 
     header {
       text-align: center;
-      max-width: 600px;
-      margin-bottom: 2rem;
+      max-width: 560px;
+      margin-bottom: 1.8rem;
+    }
+
+    .kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
     }
 
     h1 {
-      font-size: 2.1rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
       margin-bottom: 0.5rem;
-      color: var(--gold);
-      text-shadow: 0 2px 14px rgba(244, 211, 94, 0.35);
     }
 
-    header p {
-      opacity: 0.9;
-      font-size: 1rem;
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.8rem;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
     }
 
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Grille de 3 colonnes sur mobile, 4 sur grand écran */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
       width: 100%;
-      max-width: 760px;
+      max-width: 680px;
     }
 
-    .door {
-      aspect-ratio: 1 / 1;
-      border-radius: 16px;
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+      }
+    }
+
+    /* Style enveloppe */
+    .envelope-card {
+      aspect-ratio: 1 / 1.05;
+      border-radius: 10px;
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 1.6rem;
-      font-weight: 700;
+      padding: 0.6rem 0.4rem;
+      text-align: center;
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(4px);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      position: relative;
       user-select: none;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 4px 12px rgba(44, 36, 30, 0.08);
     }
 
-    .door.locked {
-      background: var(--card-locked);
-      color: rgba(255, 255, 255, 0.45);
+    /* Tracé subtil du rabat d'enveloppe */
+    .envelope-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46%;
+      background: linear-gradient(to bottom right, transparent 49.2%, rgba(255, 255, 255, 0.14) 50%, transparent 50.8%),
+                  linear-gradient(to bottom left, transparent 49.2%, rgba(255, 255, 255, 0.14) 50%, transparent 50.8%);
+      pointer-events: none;
+    }
+
+    /* État 1 : Verrouillée (Vert sapin) */
+    .envelope-card.locked {
+      background: var(--green-locked);
+      border: 1px solid var(--green-border);
+      color: var(--gold-light);
       cursor: not-allowed;
     }
 
-    .door.unlocked {
-      background: var(--card-unlocked);
-      color: #fff;
+    /* État 2 : Prête à ouvrir (Rouge bordeaux) */
+    .envelope-card.unlocked {
+      background: var(--red-ready);
       border: 1.5px solid var(--gold);
-      animation: pulse-door 2.4s infinite ease-in-out;
+      color: #fffaf0;
+      animation: pulse-ready 2.4s infinite ease-in-out;
     }
 
-    @keyframes pulse-door {
-      0%, 100% { box-shadow: 0 6px 18px rgba(214, 40, 40, 0.45); }
-      50% { box-shadow: 0 6px 26px rgba(244, 211, 94, 0.65); }
+    @keyframes pulse-ready {
+      0%, 100% { box-shadow: 0 5px 15px rgba(158, 42, 43, 0.3); }
+      50% { box-shadow: 0 6px 22px rgba(201, 162, 77, 0.65); }
     }
 
-    .door.unlocked:hover {
-      transform: translateY(-4px) scale(1.03);
+    .envelope-card.unlocked:hover {
+      transform: translateY(-3px) scale(1.02);
     }
 
-    .door.opened {
-      background: var(--card-opened);
-      color: var(--gold);
-      border-color: rgba(244, 211, 94, 0.4);
+    /* État 3 : Déjà ouverte (Papier crème) */
+    .envelope-card.opened {
+      background: var(--paper-card);
+      border: 1px solid rgba(44, 36, 30, 0.16);
+      color: var(--ink);
     }
 
-    .door .status {
-      font-size: 0.7rem;
-      font-weight: 400;
-      margin-top: 0.35rem;
-      opacity: 0.88;
+    .envelope-card.opened::before {
+      background: linear-gradient(to bottom right, transparent 49.2%, rgba(44, 36, 30, 0.08) 50%, transparent 50.8%),
+                  linear-gradient(to bottom left, transparent 49.2%, rgba(44, 36, 30, 0.08) 50%, transparent 50.8%);
     }
 
-    /* Paysage hivernal en bas de page */
-    .landscape {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 115px;
-      pointer-events: none;
+    .envelope-card.opened:hover {
+      transform: translateY(-2px);
+    }
+
+    .env-num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.25rem;
       z-index: 1;
     }
 
-    /* Fenêtre de surprise */
+    .env-sub {
+      font-size: 0.68rem;
+      opacity: 0.85;
+      line-height: 1.2;
+      max-width: 92%;
+      z-index: 1;
+    }
+
+    .envelope-card.opened .env-sub {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Overlay & Animation d'ouverture d'enveloppe */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 10, 20, 0.8);
+      background: rgba(24, 19, 15, 0.72);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 1rem;
       z-index: 100;
+      perspective: 1200px;
     }
 
     .modal-backdrop.active {
       display: flex;
     }
 
-    .modal {
-      background: #fdfbf7;
-      color: #1e272e;
-      max-width: 480px;
-      width: 100%;
-      border-radius: 20px;
-      padding: 1.9rem;
+    .envelope-stage {
       position: relative;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      border: 2px solid var(--gold);
-      animation: pop 0.25s ease;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    @keyframes pop {
-      from { transform: scale(0.92); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 12px;
-      right: 16px;
-      background: none;
-      border: none;
-      font-size: 1.6rem;
-      cursor: pointer;
-      color: #666;
-    }
-
-    .modal h2 {
-      color: #b81d24;
-      margin-bottom: 1rem;
-      font-size: 1.4rem;
-    }
-
-    .modal p {
-      line-height: 1.6;
-      margin-bottom: 1rem;
-      white-space: pre-line;
-    }
-
-    .modal img {
-      max-width: 100%;
-      max-height: 260px;
-      border-radius: 12px;
-      margin-bottom: 1rem;
-      object-fit: cover;
-    }
-
-    .modal a.btn-link {
-      display: inline-block;
-      background: #b81d24;
-      color: #fff;
-      text-decoration: none;
-      padding: 0.65rem 1.2rem;
+    /* Enveloppe fermée qui s'anime avant de révéler la lettre */
+    .animated-envelope {
+      width: 310px;
+      height: 205px;
+      background: #fdf9f1;
       border-radius: 10px;
-      font-weight: 600;
+      position: absolute;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      border: 6px solid transparent;
+      background-image: linear-gradient(#fdf9f1, #fdf9f1),
+                        repeating-linear-gradient(45deg, #b83227 0, #b83227 10px, #fdf9f1 10px, #fdf9f1 20px, #1e4633 20px, #1e4633 30px, #fdf9f1 30px, #fdf9f1 40px);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: opacity 0.45s ease, transform 0.55s ease;
+    }
+
+    .animated-envelope.hide {
+      opacity: 0;
+      transform: translateY(35px) scale(0.92);
+      pointer-events: none;
+    }
+
+    /* Rabat supérieur qui pivote en 3D */
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 105px;
+      background: #f3ead8;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      border-bottom: 1px solid rgba(44, 36, 30, 0.15);
+      z-index: 3;
+    }
+
+    .animated-envelope.is-opening .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #c0392b, #821d16);
+      color: #f6e2b3;
+      font-family: "Great Vibes", cursive;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      z-index: 4;
+      margin-top: 1.5rem;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .animated-envelope.is-opening .wax-seal {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+
+    .env-front-label {
+      font-family: "Great Vibes", cursive;
+      font-size: 1.5rem;
+      color: var(--ink);
       margin-top: 0.4rem;
+    }
+
+    /* La lettre qui sort de l'enveloppe */
+    .letter-card {
+      width: 100%;
+      background: #fdf9f1;
+      border-radius: 12px;
+      padding: 8px;
+      background-image: repeating-linear-gradient(
+        45deg,
+        #b83227 0px,
+        #b83227 10px,
+        #fdf9f1 10px,
+        #fdf9f1 20px,
+        #1e4633 20px,
+        #1e4633 30px,
+        #fdf9f1 30px,
+        #fdf9f1 40px
+      );
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(40px) scale(0.88);
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .letter-card.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .letter-inner {
+      background: #fdf9f1;
+      border-radius: 7px;
+      padding: 1.5rem 1.4rem 1.3rem;
+      position: relative;
+      text-align: left;
+    }
+
+    .letter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.8rem;
+      border-bottom: 1px solid rgba(44, 36, 30, 0.14);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .letter-date {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .letter-title {
+      font-family: "Great Vibes", cursive;
+      font-size: 2.15rem;
+      color: var(--ink);
+      line-height: 1.05;
+      font-weight: 400;
+    }
+
+    .letter-badge {
+      display: inline-block;
+      margin-top: 0.35rem;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--paper-card);
+      color: var(--ink-muted);
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .stamp {
+      width: 44px;
+      height: 52px;
+      background: var(--red-ready);
+      border: 2px dashed #fdf9f1;
+      outline: 2px solid var(--red-ready);
+      color: #fffaf0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transform: rotate(3deg);
+    }
+
+    .letter-body {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre-line;
+      margin-bottom: 1rem;
+    }
+
+    .letter-image {
+      width: 100%;
+      max-height: 230px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(44, 36, 30, 0.12);
+    }
+
+    .ps-box {
+      background: rgba(239, 230, 213, 0.6);
+      border: 1px dashed rgba(44, 36, 30, 0.3);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .ps-label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--red-ready);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .ps-text {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .letter-link {
+      display: inline-block;
+      background: var(--green-locked);
+      color: #fffaf0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .letter-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(44, 36, 30, 0.14);
+      padding-top: 0.85rem;
+      margin-top: 0.4rem;
+    }
+
+    .signature {
+      font-family: "Great Vibes", cursive;
+      font-size: 1.65rem;
+      color: var(--ink-muted);
+    }
+
+    .btn-close {
+      background: transparent;
+      border: 1px solid rgba(44, 36, 30, 0.35);
+      color: var(--ink);
+      padding: 0.4rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-close:hover {
+      background: var(--paper-card);
     }
 
     .toast {
       position: fixed;
-      bottom: 24px;
-      background: #1d3557;
-      border: 1px solid rgba(244, 211, 94, 0.5);
-      color: #fff;
+      bottom: 22px;
+      background: var(--green-locked);
+      color: #fffaf0;
       padding: 0.75rem 1.2rem;
-      border-radius: 10px;
-      font-size: 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
       opacity: 0;
       transition: opacity 0.3s;
       pointer-events: none;
-      z-index: 50;
+      z-index: 200;
     }
 
     .toast.show {
@@ -314,63 +505,90 @@
 </head>
 <body>
 
-  <div class="stars"></div>
-  <canvas id="snow-canvas"></canvas>
-
-  <!-- Guirlande lumineuse -->
-  <div class="garland" id="garland"></div>
-
   <header>
-    <h1>24 jours avant Noël</h1>
-    <p>Une petite surprise chaque jour jusqu'au 24 décembre.</p>
+    <div class="kicker">24 enveloppes · Une par jour, à minuit</div>
+    <h1>Notre décembre à distance</h1>
+    <div class="legend">
+      <span><i class="dot" style="background: var(--green-locked);"></i> Verrouillée</span>
+      <span><i class="dot" style="background: var(--red-ready);"></i> À ouvrir</span>
+      <span><i class="dot" style="background: var(--paper-card); border: 1px solid #bbb;"></i> Ouverte</span>
+    </div>
   </header>
 
   <main class="grid" id="calendar-grid"></main>
 
-  <!-- Décor sapins et collines enneigées -->
-  <svg class="landscape" viewBox="0 0 1440 160" preserveAspectRatio="none">
-    <path fill="#0d1b2a" d="M0,95 C320,45 520,130 840,80 C1120,35 1280,110 1440,85 L1440,160 L0,160 Z"/>
-    <path fill="#162a45" d="M0,115 C280,145 640,70 980,120 C1200,145 1350,105 1440,115 L1440,160 L0,160 Z"/>
-    <!-- Sapins -->
-    <polygon fill="#09131f" points="90,115 110,45 130,115"/>
-    <polygon fill="#09131f" points="125,120 140,65 155,120"/>
-    <polygon fill="#09131f" points="310,125 328,60 346,125"/>
-    <polygon fill="#09131f" points="1080,120 1100,50 1120,120"/>
-    <polygon fill="#09131f" points="1290,115 1315,35 1340,115"/>
-    <polygon fill="#09131f" points="1335,120 1352,65 1369,120"/>
-    <!-- Neige au premier plan -->
-    <path fill="#e8f1f5" opacity="0.9" d="M0,138 C360,118 720,155 1080,132 C1260,120 1380,138 1440,134 L1440,160 L0,160 Z"/>
-  </svg>
-
-  <!-- Modale d'affichage -->
+  <!-- Fenêtre avec enveloppe animée + lettre -->
   <div class="modal-backdrop" id="modal-backdrop">
-    <div class="modal">
-      <button class="close-btn" id="close-modal">&times;</button>
-      <h2 id="modal-title"></h2>
-      <img id="modal-image" src="" alt="" style="display: none;">
-      <p id="modal-text"></p>
-      <a id="modal-link" class="btn-link" href="#" target="_blank" rel="noopener" style="display: none;"></a>
+    <div class="envelope-stage">
+      <!-- Étape 1 : Enveloppe qui s'ouvre -->
+      <div class="animated-envelope" id="anim-envelope">
+        <div class="env-flap"></div>
+        <div class="wax-seal">24</div>
+        <div class="env-front-label" id="env-cover-text">Pour toi</div>
+      </div>
+
+      <!-- Étape 2 : Lettre dépliée -->
+      <div class="letter-card" id="letter-card">
+        <div class="letter-inner">
+          <div class="letter-header">
+            <div>
+              <div class="letter-date" id="letter-date"></div>
+              <h2 class="letter-title" id="letter-title"></h2>
+              <span class="letter-badge" id="letter-badge" style="display: none;"></span>
+            </div>
+            <div class="stamp">★</div>
+          </div>
+
+          <p class="letter-body" id="letter-body"></p>
+          <img class="letter-image" id="letter-image" src="" alt="" style="display: none;">
+
+          <div class="ps-box" id="ps-box" style="display: none;">
+            <div class="ps-label">Un petit mot glissé</div>
+            <div class="ps-text" id="ps-text"></div>
+          </div>
+
+          <a class="letter-link" id="letter-link" href="#" target="_blank" rel="noopener" style="display: none;"></a>
+
+          <div class="letter-footer">
+            <span class="signature" id="letter-signature"></span>
+            <button class="btn-close" id="close-modal">Refermer</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
   <div class="toast" id="toast">Patience, ce n'est pas encore le bon jour !</div>
 
   <script>
-    // Passe à true pour tester toutes les cases sur ton PC, remets false avant de mettre en ligne !
+    // Passe à true pour tester sur ton PC, remets false avant de publier !
     const MODE_TEST = false;
 
-    // Remplis ici au fur et à mesure (image et lien sont facultatifs)
+    // Personnalise votre signature et le texte sur l'enveloppe fermée
+    const SIGNATURE = "Toi & Moi";
+    const TEXTE_ENVELOPPE = "Pour toi";
+
+    // Ordre mélangé fixe des 24 cases
+    const ORDRE_CASES = [14, 17, 4, 1, 22, 2, 20, 5, 9, 15, 23, 11, 8, 18, 13, 7, 21, 16, 24, 3, 12, 6, 19, 10];
+
+    // Remplis tes surprises au fur et à mesure
     const CONTENU_JOURS = {
       1: {
-        titre: "1er décembre — C'est parti !",
-        texte: "Premier jour de décembre ! Petit mot doux pour lancer ce calendrier rien que pour toi.",
-        image: "", // Ex : "photo1.jpg" si la photo est dans le même dossier
-        lien: "",  // Ex : lien YouTube, Spotify, etc.
-        texteLien: "Écouter notre musique"
+        titreCourt: "C'est parti !",
+        titre: "Premier jour de décembre",
+        badge: "JOUR 1",
+        texte: "24 enveloppes, une chaque matin jusqu'au 24 décembre. Chaque jour qui passe nous rapproche un peu plus.",
+        petitMot: "P.S. : Pense à garder ce lien dans tes favoris !",
+        image: "", // Ex : "photo1.jpg"
+        lien: "",  // Ex : lien YouTube ou Spotify
+        texteLien: "Écouter notre chanson"
       },
       2: {
-        titre: "2 décembre",
-        texte: "Deuxième surprise...",
+        titreCourt: "Séance ciné",
+        titre: "Séance ciné",
+        badge: "EN APPEL",
+        texte: "Watch party d'un film de Noël ce soir. On lance en même temps : 3, 2, 1, play. Plaid obligatoire.",
+        petitMot: "",
         image: "",
         lien: "",
         texteLien: ""
@@ -378,27 +596,23 @@
       // Ajoute 3: { ... }, 4: { ... }, etc. chaque soir
     };
 
-    // Génération de la guirlande
-    const garland = document.getElementById("garland");
-    const nbAmpoules = Math.floor(window.innerWidth / 48);
-    for (let i = 0; i < nbAmpoules; i++) {
-      const bulb = document.createElement("div");
-      bulb.className = "bulb";
-      garland.appendChild(bulb);
-    }
-
-    // Logique du calendrier
+    const JOURS_SEMAINE = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
     const grid = document.getElementById("calendar-grid");
     const backdrop = document.getElementById("modal-backdrop");
+    const animEnvelope = document.getElementById("anim-envelope");
+    const letterCard = document.getElementById("letter-card");
     const closeModalBtn = document.getElementById("close-modal");
     const toast = document.getElementById("toast");
 
+    document.getElementById("env-cover-text").textContent = TEXTE_ENVELOPPE;
+    document.getElementById("letter-signature").textContent = SIGNATURE;
+
     const maintenant = new Date();
     const annee = maintenant.getFullYear();
-    const mois = maintenant.getMonth(); // 11 = décembre en JavaScript
+    const mois = maintenant.getMonth(); // 11 = décembre
     const jourActuel = maintenant.getDate();
 
-    const casesOuvertes = JSON.parse(localStorage.getItem("avent_2026_ouverts") || "[]");
+    const casesOuvertes = JSON.parse(localStorage.getItem("avent_2026_enveloppes") || "[]");
 
     function estDebloque(jour) {
       if (MODE_TEST) return true;
@@ -412,16 +626,34 @@
       setTimeout(() => toast.classList.remove("show"), 2500);
     }
 
-    function ouvrirCase(jour, element) {
+    function formaterDateDecembre(jour) {
+      const dateObj = new Date(2026, 11, jour);
+      const nomJour = JOURS_SEMAINE[dateObj.getDay()];
+      return `${nomJour} ${jour === 1 ? "1er" : jour} décembre`;
+    }
+
+    function ouvrirEnveloppe(jour, element) {
       const contenu = CONTENU_JOURS[jour] || {
+        titreCourt: "Surprise",
         titre: `${jour} décembre`,
-        texte: "Surprise en cours de préparation..."
+        badge: "",
+        texte: "Le mot de ce jour est en cours d'écriture...",
+        petitMot: ""
       };
 
-      document.getElementById("modal-title").textContent = contenu.titre;
-      document.getElementById("modal-text").textContent = contenu.texte;
+      document.getElementById("letter-date").textContent = formaterDateDecembre(jour);
+      document.getElementById("letter-title").textContent = contenu.titre;
+      document.getElementById("letter-body").textContent = contenu.texte;
 
-      const imgEl = document.getElementById("modal-image");
+      const badgeEl = document.getElementById("letter-badge");
+      if (contenu.badge) {
+        badgeEl.textContent = contenu.badge;
+        badgeEl.style.display = "inline-block";
+      } else {
+        badgeEl.style.display = "none";
+      }
+
+      const imgEl = document.getElementById("letter-image");
       if (contenu.image) {
         imgEl.src = contenu.image;
         imgEl.style.display = "block";
@@ -429,7 +661,15 @@
         imgEl.style.display = "none";
       }
 
-      const linkEl = document.getElementById("modal-link");
+      const psBox = document.getElementById("ps-box");
+      if (contenu.petitMot) {
+        document.getElementById("ps-text").textContent = contenu.petitMot;
+        psBox.style.display = "block";
+      } else {
+        psBox.style.display = "none";
+      }
+
+      const linkEl = document.getElementById("letter-link");
       if (contenu.lien) {
         linkEl.href = contenu.lien;
         linkEl.textContent = contenu.texteLien || "Ouvrir la surprise";
@@ -438,86 +678,69 @@
         linkEl.style.display = "none";
       }
 
+      // Réinitialisation de l'animation
+      animEnvelope.classList.remove("is-opening", "hide");
+      letterCard.classList.remove("revealed");
       backdrop.classList.add("active");
 
+      // Séquence : ouverture du rabat puis apparition de la lettre
+      setTimeout(() => {
+        animEnvelope.classList.add("is-opening");
+      }, 150);
+
+      setTimeout(() => {
+        animEnvelope.classList.add("hide");
+        letterCard.classList.add("revealed");
+      }, 750);
+
+      // Marquer la case comme ouverte (couleur crème + titre court)
       if (!casesOuvertes.includes(jour)) {
         casesOuvertes.push(jour);
-        localStorage.setItem("avent_2026_ouverts", JSON.stringify(casesOuvertes));
+        localStorage.setItem("avent_2026_enveloppes", JSON.stringify(casesOuvertes));
         element.classList.remove("unlocked");
         element.classList.add("opened");
-        element.querySelector(".status").textContent = "Ouvert";
+        element.querySelector(".env-sub").textContent = contenu.titreCourt || "Ouverte";
       }
     }
 
-    for (let jour = 1; jour <= 24; jour++) {
-      const door = document.createElement("div");
+    // Génération des 24 enveloppes dans l'ordre mélangé
+    ORDRE_CASES.forEach((jour) => {
+      const card = document.createElement("div");
       const debloque = estDebloque(jour);
       const dejaOuvert = casesOuvertes.includes(jour);
+      const contenu = CONTENU_JOURS[jour];
 
-      door.className = "door " + (debloque ? (dejaOuvert ? "opened" : "unlocked") : "locked");
-      door.innerHTML = `
-        <span>${jour}</span>
-        <span class="status">${debloque ? (dejaOuvert ? "Ouvert" : "À ouvrir") : "Verrouillé"}</span>
+      card.className = "envelope-card " + (debloque ? (dejaOuvert ? "opened" : "unlocked") : "locked");
+
+      let sousTexte = `${jour} déc.`;
+      if (debloque) {
+        sousTexte = dejaOuvert ? (contenu?.titreCourt || "Ouverte") : "À ouvrir";
+      }
+
+      card.innerHTML = `
+        <span class="env-num">${jour}</span>
+        <span class="env-sub">${sousTexte}</span>
       `;
 
-      door.addEventListener("click", () => {
+      card.addEventListener("click", () => {
         if (debloque) {
-          ouvrirCase(jour, door);
+          ouvrirEnveloppe(jour, card);
         } else {
-          afficherToast(`Patience, rendez-vous le ${jour} décembre !`);
+          afficherToast(`Patience, cette enveloppe s'ouvrira le ${jour} décembre !`);
         }
       });
 
-      grid.appendChild(door);
+      grid.appendChild(card);
+    });
+
+    function fermerModale() {
+      backdrop.classList.remove("active");
     }
 
-    closeModalBtn.addEventListener("click", () => backdrop.classList.remove("active"));
+    closeModalBtn.addEventListener("click", fermerModale);
     backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) backdrop.classList.remove("active");
+      if (e.target === backdrop) fermerModale();
     });
-
-    // Animation des flocons de neige
-    const canvas = document.getElementById("snow-canvas");
-    const ctx = canvas.getContext("2d");
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-
-    window.addEventListener("resize", () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
-
-    const flocons = Array.from({ length: 75 }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: Math.random() * 2.8 + 1,
-      speedY: Math.random() * 1.1 + 0.4,
-      speedX: Math.random() * 0.6 - 0.3,
-      opacity: Math.random() * 0.6 + 0.3
-    }));
-
-    function animerNeige() {
-      ctx.clearRect(0, 0, width, height);
-      for (const f of flocons) {
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
-        ctx.fill();
-
-        f.y += f.speedY;
-        f.x += f.speedX;
-
-        if (f.y > height) {
-          f.y = -5;
-          f.x = Math.random() * width;
-        }
-        if (f.x > width) f.x = 0;
-        if (f.x < 0) f.x = width;
-      }
-      requestAnimationFrame(animerNeige);
-    }
-
-    animerNeige();
   </script>
 </body>
 </html>
