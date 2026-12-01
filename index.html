@@ -657,7 +657,7 @@
 
   <div class="toast" id="toast">Patience, ce n'est pas encore le bon jour !</div>
 
-  <script>
+<script>
     // =========================================================
     // 1. RÉGLAGES GÉNÉRAUX
     // =========================================================
@@ -814,7 +814,7 @@
 
       document.getElementById("letter-date").textContent = formaterDateDecembre(jour);
       document.getElementById("letter-title").textContent = contenu.titre;
-      document.getElementById("letter-body").textContent = contenu.texte;
+      document.getElementById("letter-body").innerHTML = contenu.texte;
 
       const badgeEl = document.getElementById("letter-badge");
       if (contenu.badge) {
