@@ -1,1 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jour 8 — Memory</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #2b090c 0%, #5c141a 50%, #1f0608 100%);
+      color: #fff8f0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 40px;
+    }
+
+    .back-link {
+      align-self: flex-start;
+      color: #f3d5a5;
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #f7dfb5;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #e8cfc1;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(243, 213, 165, 0.25);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+      color: #f7dfb5;
+    }
+
+    /* Grille de 3 colonnes (3x6 = 18 cartes) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 420px;
+      perspective: 1000px;
+    }
+
+    .card {
+      aspect-ratio: 1 / 1;
+      position: relative;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+
+    .card.flipped,
+    .card.matched {
+      transform: rotateY(180deg);
+    }
+
+    .card.matched .card-front {
+      border-color: #6ee7b7;
+      box-shadow: 0 0 14px rgba(110, 231, 183, 0.45);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(243, 213, 165, 0.45);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Face cachée : "Wiwiwi's card" */
+    .card-back {
+      background: linear-gradient(145deg, #8b1e28, #4d0d13);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .card-back::before {
+      content: "✦";
+      font-size: 1.1rem;
+      color: #f3d5a5;
+      margin-bottom: 4px;
+      opacity: 0.85;
+    }
+
+    .card-back span {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #f7dfb5;
+      line-height: 1.2;
+    }
+
+    /* Face visible : photo */
+    .card-front {
+      transform: rotateY(180deg);
+      background: #1c0507;
+    }
+
+    .card-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Fenêtre de victoire */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 3, 5, 0.82);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      z-index: 50;
+    }
+
+    .modal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: linear-gradient(160deg, #4a1016, #240609);
+      border: 2px solid #f3d5a5;
+      border-radius: 20px;
+      padding: 28px 22px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+      transform: scale(0.9);
+      transition: transform 0.35s ease;
+    }
+
+    .modal.show .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      color: #f7dfb5;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .modal-box p {
+      font-size: 0.92rem;
+      color: #ebd5c8;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #f3d5a5, #d4a65a);
+      color: #2b090c;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #f3d5a5;
+      color: #f7dfb5;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="back-link">← Retour au calendrier</a>
+
+  <h1>Le Memory de Loulou</h1>
+  <p class="subtitle">Retrouve toutes les paires cachées !</p>
+
+  <div class="stats">
+    <span>Essais : <strong id="moves">0</strong></span>
+    <span>Paires : <strong id="pairs">0</strong>/<strong id="total-pairs">0</strong></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="modal" id="win-modal">
+    <div class="modal-box">
+      <h2>Bravo ma Loulou t'es trop forte eheh 🎉</h2>
+      <p id="win-stats"></p>
+      <button class="btn btn-outline" onclick="initGame()">Rejouer</button>
+      <a href="index.html" class="btn">Retour aux cases</a>
+    </div>
+  </div>
+
+  <script>
+    const images = [
+      "1.JPG",
+      "2.JPG",
+      "3.JPG",
+      "4.JPG",
+      "5.png",
+      "6.JPG",
+      "7.png",
+      "8.png",
+      "9.png"
+    ];
+
+    const grid = document.getElementById("grid");
+    const movesEl = document.getElementById("moves");
+    const pairsEl = document.getElementById("pairs");
+    const totalPairsEl = document.getElementById("total-pairs");
+    const modal = document.getElementById("win-modal");
+    const winStats = document.getElementById("win-stats");
+
+    let flippedCards = [];
+    let lockBoard = false;
+    let moves = 0;
+    let matchedPairs = 0;
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function initGame() {
+      modal.classList.remove("show");
+      grid.innerHTML = "";
+      flippedCards = [];
+      lockBoard = false;
+      moves = 0;
+      matchedPairs = 0;
+      movesEl.textContent = "0";
+      pairsEl.textContent = "0";
+      totalPairsEl.textContent = images.length;
+
+      const deck = shuffle([...images, ...images]);
+
+      deck.forEach((imgSrc) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.dataset.image = imgSrc;
+
+        card.innerHTML = `
+          <div class="card-face card-back">
+            <span>Wiwiwi's card</span>
+          </div>
+          <div class="card-face card-front">
+            <img src="${imgSrc}" alt="Souvenir">
+          </div>
+        `;
+
+        card.addEventListener("click", () => flipCard(card));
+        grid.appendChild(card);
+      });
+    }
+
+    function flipCard(card) {
+      if (lockBoard) return;
+      if (card.classList.contains("flipped") || card.classList.contains("matched")) return;
+
+      card.classList.add("flipped");
+      flippedCards.push(card);
+
+      if (flippedCards.length === 2) {
+        moves++;
+        movesEl.textContent = moves;
+        checkMatch();
+      }
+    }
+
+    function checkMatch() {
+      const [card1, card2] = flippedCards;
+      const isMatch = card1.dataset.image === card2.dataset.image;
+
+      if (isMatch) {
+        card1.classList.add("matched");
+        card2.classList.add("matched");
+        matchedPairs++;
+        pairsEl.textContent = matchedPairs;
+        flippedCards = [];
+
+        if (matchedPairs === images.length) {
+          setTimeout(() => {
+            winStats.textContent = `Tu as retrouvé les ${images.length} paires en ${moves} essais !`;
+            modal.classList.add("show");
+          }, 500);
+        }
+      } else {
+        lockBoard = true;
+        setTimeout(() => {
+          card1.classList.remove("flipped");
+          card2.classList.remove("flipped");
+          flippedCards = [];
+          lockBoard = false;
+        }, 850);
+      }
+    }
+
+    initGame();
+  </script>
+</body>
+</html>
