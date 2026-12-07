@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Attestation sur l'honneur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #e5e7eb;
+      font-family: 'Open Sans', Arial, sans-serif;
+      color: #1f2937;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .toolbar {
+      margin-bottom: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .print-btn {
+      background: #356393;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    /* Page A4 exacte */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      padding: 26mm 28mm;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Cadre titre bleu identique au modèle */
+    .title-box {
+      border: 3px solid #356393;
+      padding: 14px 20px;
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .title-box h1 {
+      color: #356393;
+      font-size: 17pt;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    p {
+      font-size: 11pt;
+      line-height: 1.65;
+      margin-bottom: 28px;
+      text-align: left;
+    }
+
+    .clause {
+      font-style: italic;
+    }
+
+    .closing {
+      margin-top: 38px;
+    }
+
+    .closing p {
+      margin-bottom: 14px;
+    }
+
+    .signature-area {
+      margin-top: 16px;
+      margin-left: 10px;
+      min-height: 95px;
+    }
+
+    .signature-img {
+      max-height: 95px;
+      max-width: 240px;
+      width: auto;
+      height: auto;
+      display: block;
+      mix-blend-mode: multiply;
+      filter: contrast(1.15);
+    }
+
+    /* Masque le bouton et les marges navigateur lors de l'export PDF */
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .page {
+        box-shadow: none;
+        width: 100%;
+        min-height: auto;
+        padding: 22mm 24mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button class="print-btn" onclick="window.print()">📄 Enregistrer en PDF (Ctrl + P)</button>
+  </div>
+
+  <div class="page">
+    <div class="title-box">
+      <h1>Attestation sur l'honneur</h1>
+    </div>
+
+    <p>
+      Je soussigné, <strong>DUQUESNOY Mattéo</strong>, né le [date de naissance] à [lieu de naissance], de nationalité française, exerçant la profession de futur ingénieur et amoureux dévoué, et demeurant actuellement à Sofia, <strong>déclare sur l'honneur les faits suivants :</strong>
+    </p>
+
+    <p class="clause">
+      Je m'engage solennellement, irrévocablement et pour une durée illimitée à ne plus jamais mettre le doigt dans le nombril de Loulou, ni même à tenter toute approche suspecte à proximité de ladite zone sensible, ayant pleinement conscience de l'aversion profonde et légitime qu'elle éprouve à cet égard.
+    </p>
+
+    <p>
+      Je certifie que les informations mentionnées ci-dessus sont exactes et sincères. J'ai pleinement conscience que cette attestation pourra être utilisée dans le cadre d'une procédure administrative ou judiciaire auprès du tribunal du couple et que toute fausse déclaration ou récidive de ma part m'expose aux sanctions prévues par la loi (et par Loulou).
+    </p>
+
+    <div class="closing">
+      <p>Fait pour servir et valoir ce que de droit.</p>
+      <p>Fait à Sofia, le 9 décembre 2026</p>
+    </div>
+
+    <div class="signature-area">
+      <img src="signature.jpg" alt="Signature de Mattéo" class="signature-img">
+    </div>
+  </div>
+
+</body>
+</html>
