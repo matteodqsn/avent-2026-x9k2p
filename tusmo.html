@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Jour 11 — TUSMO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #0e4754;
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* Barre supérieure */
+    .top-bar {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+    }
+
+    .back-btn {
+      color: #a9d2db;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 7px 13px;
+      border-radius: 999px;
+    }
+
+    /* Logo TUSMO */
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .logo-tile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 900;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .logo-large .logo-tile {
+      width: 46px;
+      height: 46px;
+      font-size: 1.7rem;
+      border-radius: 8px;
+    }
+
+    .logo-large .logo-tile.round {
+      border-radius: 50%;
+    }
+
+    .logo-small .logo-tile {
+      width: 28px;
+      height: 28px;
+      font-size: 1rem;
+      border-radius: 5px;
+    }
+
+    .logo-small .logo-tile.round {
+      border-radius: 50%;
+    }
+
+    .tile-red { background-color: #e03c3e; }
+    .tile-blue { background-color: #217a8e; border: 2px solid rgba(255,255,255,0.2); }
+    .tile-yellow { background-color: #e6ba35; }
+
+    /* ================= ÉCRAN D'ACCUEIL ================= */
+    #home-screen {
+      flex: 1;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 20px 60px;
+      text-align: center;
+    }
+
+    .tagline {
+      margin-top: 12px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #d6eef3;
+    }
+
+    .suite-card {
+      width: 100%;
+      max-width: 280px;
+      background: #ffffff;
+      color: #0e4754;
+      border: none;
+      border-radius: 14px;
+      padding: 22px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 0 #b8ced3, 0 12px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .suite-card:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #b8ced3, 0 6px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    .suite-icon {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-sq {
+      width: 14px;
+      height: 14px;
+      background: #e03c3e;
+      border-radius: 3px;
+    }
+
+    .mini-line {
+      width: 12px;
+      height: 3px;
+      background: #0e4754;
+      border-radius: 2px;
+    }
+
+    .mini-ci {
+      width: 14px;
+      height: 14px;
+      background: #e6ba35;
+      border-radius: 50%;
+    }
+
+    .suite-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+    }
+
+    .suite-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #4f7982;
+    }
+
+    /* ================= ÉCRAN DE JEU ================= */
+    #game-screen {
+      display: none;
+      width: 100%;
+      max-width: 540px;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px 10px 24px;
+      flex: 1;
+    }
+
+    .game-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px 14px;
+    }
+
+    .suite-label {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #d6eef3;
+    }
+
+    .progress-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #d6eef3;
+    }
+
+    .progress-squares {
+      display: flex;
+      gap: 4px;
+    }
+
+    .prog-sq {
+      width: 13px;
+      height: 13px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 2px;
+      transition: all 0.25s ease;
+    }
+
+    .prog-sq.active {
+      border: 2px solid #ffffff;
+      background: transparent;
+    }
+
+    .prog-sq.done {
+      background: #e03c3e;
+    }
+
+    /* Grille de mots */
+    .board {
+      display: grid;
+      grid-template-rows: repeat(6, 1fr);
+      border: 1.5px solid #4e8794;
+      background: #135362;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .row {
+      display: flex;
+    }
+
+    .cell {
+      width: var(--cell-size, 46px);
+      height: var(--cell-size, 46px);
+      border: 1px solid #3c7785;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: var(--font-size, 1.35rem);
+      color: #ffffff;
+      position: relative;
+      background: #135362;
+    }
+
+    .cell.hint-first {
+      color: #7cc4d4;
+    }
+
+    .cell.dot {
+      color: #5b9aa8;
+      font-size: 1.1rem;
+    }
+
+    .cell-inner {
+      width: 84%;
+      height: 84%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+    }
+
+    .cell.correct .cell-inner {
+      background-color: #e03c3e;
+      border-radius: 6px;
+      color: #ffffff;
+      animation: pop 0.25s ease;
+    }
+
+    .cell.present .cell-inner {
+      background-color: #e6ba35;
+      border-radius: 50%;
+      color: #ffffff;
+      animation: pop 0.25s ease;
+    }
+
+    .cell.absent .cell-inner {
+      color: #d7edf2;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.75); }
+      70% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .row.shake {
+      animation: shake 0.3s ease;
+    }
+
+    /* Message toast */
+    .toast {
+      min-height: 28px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffe38f;
+      text-align: center;
+    }
+
+    /* Clavier AZERTY */
+    .keyboard {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 4px;
+    }
+
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .key {
+      flex: 1;
+      max-width: 44px;
+      height: 46px;
+      background: #ffffff;
+      color: #0e4754;
+      border: none;
+      border-radius: 7px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 #95b5bd;
+      transition: transform 0.08s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .key:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #95b5bd;
+    }
+
+    .key.wide {
+      flex: 1.55;
+      max-width: 68px;
+      font-size: 1.1rem;
+    }
+
+    .key.enter-key {
+      background: #67919b;
+      color: #0e4754;
+    }
+
+    .key.correct {
+      background: #e03c3e;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #9e2325;
+    }
+
+    .key.present {
+      background: #e6ba35;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #a68219;
+    }
+
+    .key.absent {
+      background: #89adb5;
+      color: #486b73;
+      box-shadow: 0 3px 0 #5b7c84;
+    }
+
+    /* Modale de transition / victoire */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 37, 44, 0.86);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #135362;
+      border: 2px solid #5996a4;
+      border-radius: 18px;
+      padding: 28px 22px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-card h2 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .modal-word {
+      display: inline-block;
+      background: #e03c3e;
+      padding: 6px 16px;
+      border-radius: 8px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin: 8px 0 14px;
+      font-size: 1.15rem;
+    }
+
+    .modal-card p {
+      font-size: 0.9rem;
+      color: #d6eef3;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .modal-btn {
+      background: #ffffff;
+      color: #0e4754;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 4px 0 #95b5bd;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="index.html" class="back-btn">← Calendrier</a>
+    <div class="logo logo-small" id="header-logo" style="visibility: hidden;">
+      <span class="logo-tile tile-red">T</span>
+      <span class="logo-tile tile-blue">U</span>
+      <span class="logo-tile tile-yellow round">S</span>
+      <span class="logo-tile tile-blue">M</span>
+      <span class="logo-tile tile-red">O</span>
+    </div>
+    <div style="width: 85px;"></div>
+  </div>
+
+  <!-- ÉCRAN D'ACCUEIL -->
+  <div id="home-screen">
+    <div class="logo logo-large">
+      <span class="logo-tile tile-red">T</span>
+      <span class="logo-tile tile-blue">U</span>
+      <span class="logo-tile tile-yellow round">S</span>
+      <span class="logo-tile tile-blue">M</span>
+      <span class="logo-tile tile-red">O</span>
+    </div>
+    <p class="tagline">Le jeu de mots quotidien</p>
+
+    <button class="suite-card" onclick="startSuite()">
+      <div class="suite-icon">
+        <span class="mini-sq"></span>
+        <span class="mini-line"></span>
+        <span class="mini-ci"></span>
+      </div>
+      <span class="suite-title">SUITE DU JOUR</span>
+      <span class="suite-sub">4 mots spéciaux à deviner</span>
+    </button>
+  </div>
+
+  <!-- ÉCRAN DE JEU -->
+  <div id="game-screen">
+    <div class="game-header">
+      <span class="suite-label">SUITE DU JOUR</span>
+      <div class="progress-box">
+        <div class="progress-squares" id="progress-squares">
+          <span class="prog-sq active"></span>
+          <span class="prog-sq"></span>
+          <span class="prog-sq"></span>
+          <span class="prog-sq"></span>
+        </div>
+        <span id="progress-text">1/4</span>
+      </div>
+    </div>
+
+    <div class="board" id="board"></div>
+    <div class="toast" id="toast"></div>
+    <div class="keyboard" id="keyboard"></div>
+  </div>
+
+  <!-- MODALE -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <h2 id="modal-title">Bravo !</h2>
+      <div class="modal-word" id="modal-word">CHAT</div>
+      <p id="modal-text">Mot suivant !</p>
+      <button class="modal-btn" id="modal-btn" onclick="nextStep()">Mot suivant →</button>
+    </div>
+  </div>
+
+  <script>
+    const WORDS = ["CHAT", "LAPIN", "WEBCAM", "CAPPUCCINO"];
+    const MAX_TRIES = 6;
+
+    let wordIndex = 0;
+    let currentRow = 0;
+    let currentGuess = "";
+    let locked = false;
+    let isFinalWin = false;
+    let knownCorrect = [];
+
+    const boardEl = document.getElementById("board");
+    const keyboardEl = document.getElementById("keyboard");
+    const toastEl = document.getElementById("toast");
+    const modalEl = document.getElementById("modal");
+
+    const KEYBOARD_LAYOUT = [
+      ["A", "Z", "E", "R", "T", "Y", "U", "I", "O", "P"],
+      ["Q", "S", "D", "F", "G", "H", "J", "K", "L", "M"],
+      ["BACK", "W", "X", "C", "V", "B", "N", "ENTER"]
+    ];
+
+    function startSuite() {
+      document.getElementById("home-screen").style.display = "none";
+      document.getElementById("game-screen").style.display = "flex";
+      document.getElementById("header-logo").style.visibility = "visible";
+      wordIndex = 0;
+      loadWord(0);
+    }
+
+    function loadWord(idx) {
+      wordIndex = idx;
+      const target = WORDS[wordIndex];
+      currentRow = 0;
+      locked = false;
+      knownCorrect = Array(target.length).fill(null);
+      knownCorrect[0] = target[0];
+      currentGuess = target[0];
+      toastEl.textContent = "";
+
+      // Mise à jour progression 1/4
+      document.getElementById("progress-text").textContent = `${wordIndex + 1}/${WORDS.length}`;
+      const squares = document.querySelectorAll(".prog-sq");
+      squares.forEach((sq, i) => {
+        sq.className = "prog-sq";
+        if (i < wordIndex) sq.classList.add("done");
+        else if (i === wordIndex) sq.classList.add("active");
+      });
+
+      // Taille des cases adaptée selon la longueur du mot (notamment CAPPUCCINO 10 lettres)
+      const maxBoardWidth = Math.min(window.innerWidth - 24, 480);
+      const cellSize = Math.min(48, Math.floor(maxBoardWidth / target.length));
+      const fontSize = cellSize < 36 ? "1.05rem" : "1.35rem";
+      boardEl.style.setProperty("--cell-size", `${cellSize}px`);
+      boardEl.style.setProperty("--font-size", fontSize);
+
+      // Construction de la grille
+      boardEl.innerHTML = "";
+      for (let r = 0; r < MAX_TRIES; r++) {
+        const rowEl = document.createElement("div");
+        rowEl.className = "row";
+        rowEl.id = `row-${r}`;
+        for (let c = 0; c < target.length; c++) {
+          const cell = document.createElement("div");
+          cell.className = "cell";
+          cell.id = `cell-${r}-${c}`;
+          const inner = document.createElement("div");
+          inner.className = "cell-inner";
+          cell.appendChild(inner);
+          rowEl.appendChild(cell);
+        }
+        boardEl.appendChild(rowEl);
+      }
+
+      buildKeyboard();
+      renderCurrentRow();
+    }
+
+    function buildKeyboard() {
+      keyboardEl.innerHTML = "";
+      KEYBOARD_LAYOUT.forEach((rowKeys) => {
+        const kbRow = document.createElement("div");
+        kbRow.className = "kb-row";
+        rowKeys.forEach((k) => {
+          const btn = document.createElement("button");
+          btn.className = "key";
+          btn.dataset.key = k;
+
+          if (k === "BACK") {
+            btn.classList.add("wide");
+            btn.innerHTML = "⌫";
+          } else if (k === "ENTER") {
+            btn.classList.add("wide", "enter-key");
+            btn.innerHTML = "↵";
+          } else {
+            btn.textContent = k;
+          }
+
+          btn.addEventListener("click", () => handleKey(k));
+          kbRow.appendChild(btn);
+        });
+        keyboardEl.appendChild(kbRow);
+      });
+    }
+
+    function renderCurrentRow() {
+      const target = WORDS[wordIndex];
+      for (let c = 0; c < target.length; c++) {
+        const cell = document.getElementById(`cell-${currentRow}-${c}`);
+        const inner = cell.querySelector(".cell-inner");
+        cell.classList.remove("hint-first", "dot");
+
+        if (c < currentGuess.length) {
+          inner.textContent = currentGuess[c];
+          if (c === 0) cell.classList.add("hint-first");
+        } else {
+          inner.textContent = "•";
+          cell.classList.add("dot");
+        }
+      }
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      setTimeout(() => {
+        if (toastEl.textContent === msg) toastEl.textContent = "";
+      }, 2200);
+    }
+
+    function handleKey(key) {
+      if (locked) return;
+      const target = WORDS[wordIndex];
+
+      if (key === "BACK") {
+        if (currentGuess.length > 1) {
+          currentGuess = currentGuess.slice(0, -1);
+          renderCurrentRow();
+        }
+        return;
+      }
+
+      if (key === "ENTER") {
+        if (currentGuess.length < target.length) {
+          const rowEl = document.getElementById(`row-${currentRow}`);
+          rowEl.classList.remove("shake");
+          void rowEl.offsetWidth;
+          rowEl.classList.add("shake");
+          showToast(`Le mot fait ${target.length} lettres !`);
+          return;
+        }
+        submitGuess();
+        return;
+      }
+
+      if (/^[A-Z]$/.test(key) && currentGuess.length < target.length) {
+        currentGuess += key;
+        renderCurrentRow();
+      }
+    }
+
+    function submitGuess() {
+      const target = WORDS[wordIndex];
+      const guessArr = currentGuess.split("");
+      const targetArr = target.split("");
+      const result = Array(target.length).fill("absent");
+      const used = Array(target.length).fill(false);
+
+      // 1er passage : lettres bien placées (rouge)
+      for (let i = 0; i < target.length; i++) {
+        if (guessArr[i] === targetArr[i]) {
+          result[i] = "correct";
+          used[i] = true;
+          knownCorrect[i] = targetArr[i];
+        }
+      }
+
+      // 2e passage : lettres mal placées (jaune)
+      for (let i = 0; i < target.length; i++) {
+        if (result[i] === "correct") continue;
+        for (let j = 0; j < target.length; j++) {
+          if (!used[j] && guessArr[i] === targetArr[j]) {
+            result[i] = "present";
+            used[j] = true;
+            break;
+          }
+        }
+      }
+
+      // Affichage des couleurs sur la grille et le clavier
+      for (let i = 0; i < target.length; i++) {
+        const cell = document.getElementById(`cell-${currentRow}-${i}`);
+        cell.classList.remove("hint-first", "dot");
+        cell.classList.add(result[i]);
+        updateKeyColor(guessArr[i], result[i]);
+      }
+
+      // Victoire sur ce mot
+      if (currentGuess === target) {
+        locked = true;
+        setTimeout(() => openWordModal(true), 550);
+        return;
+      }
+
+      currentRow++;
+
+      // Plus d'essais
+      if (currentRow >= MAX_TRIES) {
+        locked = true;
+        setTimeout(() => openWordModal(false), 550);
+        return;
+      }
+
+      // Ligne suivante : première lettre pré-remplie
+      currentGuess = target[0];
+      renderCurrentRow();
+    }
+
+    function updateKeyColor(letter, status) {
+      const btn = document.querySelector(`.key[data-key="${letter}"]`);
+      if (!btn) return;
+      if (status === "correct") {
+        btn.classList.remove("present", "absent");
+        btn.classList.add("correct");
+      } else if (status === "present" && !btn.classList.contains("correct")) {
+        btn.classList.remove("absent");
+        btn.classList.add("present");
+      } else if (status === "absent" && !btn.classList.contains("correct") && !btn.classList.contains("present")) {
+        btn.classList.add("absent");
+      }
+    }
+
+    function openWordModal(won) {
+      const target = WORDS[wordIndex];
+      const titleEl = document.getElementById("modal-title");
+      const wordEl = document.getElementById("modal-word");
+      const textEl = document.getElementById("modal-text");
+      const btnEl = document.getElementById("modal-btn");
+
+      wordEl.textContent = target;
+
+      if (wordIndex < WORDS.length - 1) {
+        isFinalWin = false;
+        titleEl.textContent = won ? `Mot ${wordIndex + 1}/4 trouvé !` : "Dommage !";
+        textEl.textContent = won
+          ? "Bien joué ma Loulou, passe au mot suivant !"
+          : "Le mot était juste au-dessus, en route pour le suivant !";
+        btnEl.textContent = "Mot suivant →";
+      } else {
+        isFinalWin = true;
+        document.querySelectorAll(".prog-sq")[wordIndex].className = "prog-sq done";
+        titleEl.textContent = "Suite du jour terminée ! 🎉";
+        textEl.textContent = "Bravo ma Loulou, tu as complété les 4 mots du jour !";
+        btnEl.textContent = "Retour au calendrier";
+      }
+
+      modalEl.classList.add("show");
+    }
+
+    function nextStep() {
+      modalEl.classList.remove("show");
+      if (!isFinalWin) {
+        loadWord(wordIndex + 1);
+      } else {
+        window.location.href = "index.html";
+      }
+    }
+
+    // Support du clavier physique (PC)
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("game-screen").style.display !== "flex") return;
+      if (modalEl.classList.contains("show")) {
+        if (e.key === "Enter") nextStep();
+        return;
+      }
+      if (e.key === "Backspace") {
+        handleKey("BACK");
+      } else if (e.key === "Enter") {
+        handleKey("ENTER");
+      } else {
+        const upper = e.key.toUpperCase();
+        if (/^[A-Z]$/.test(upper)) {
+          handleKey(upper);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
