@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comment appréhender la vie avec Mattéo - wikiHow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f3f4f2;
+      font-family: 'Lato', Arial, sans-serif;
+      color: #222222;
+      line-height: 1.6;
+    }
+
+    /* ===== BARRE SUPÉRIEURE WIKIHOW ===== */
+    .wh-header {
+      background-color: #93b874;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .wh-logo {
+      color: #ffffff;
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    .wh-logo span {
+      font-weight: 400;
+      opacity: 0.92;
+    }
+
+    .wh-search-fake {
+      background: #ffffff;
+      color: #6b7280;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      width: 260px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ===== CONTENEUR PRINCIPAL ===== */
+    .container {
+      max-width: 820px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e5df;
+      border-radius: 4px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+    }
+
+    /* ===== EN-TÊTE DE L'ARTICLE ===== */
+    .breadcrumb {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #5b823b;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #111111;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .meta {
+      font-size: 0.85rem;
+      color: #555555;
+      margin-bottom: 14px;
+    }
+
+    .meta strong {
+      color: #5b823b;
+    }
+
+    .verified-badge {
+      display: inline-block;
+      background: #2563eb;
+      color: #ffffff;
+      border-radius: 50%;
+      width: 15px;
+      height: 15px;
+      text-align: center;
+      line-height: 15px;
+      font-size: 0.65rem;
+      margin-left: 4px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-green {
+      background-color: #5b823b;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-green:hover {
+      background-color: #4d7031;
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: #222222;
+      border: 1px solid #d1d5db;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Sommaire cliquable */
+    .toc-links {
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.9;
+    }
+
+    .toc-links a {
+      color: #5b823b;
+      text-decoration: none;
+    }
+
+    .toc-links a:hover {
+      text-decoration: underline;
+    }
+
+    .toc-links span {
+      color: #cccccc;
+      margin: 0 6px;
+    }
+
+    .intro-text {
+      font-size: 1rem;
+      color: #333333;
+    }
+
+    /* ===== EN-TÊTES DE PARTIES (Part 1, Part 2...) ===== */
+    .part-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      gap: 12px;
+    }
+
+    .part-title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .part-badge {
+      background-color: #82aa5e;
+      color: #ffffff;
+      text-align: center;
+      padding: 6px 13px;
+      border-radius: 3px;
+      line-height: 1.1;
+      flex-shrink: 0;
+    }
+
+    .part-badge .small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .part-badge .num {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+
+    .part-header h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #111111;
+    }
+
+    /* ===== BLOC IMAGE STYLE WIKIHOW ===== */
+    .wh-image-box {
+      position: relative;
+      background-color: #e6f2ea;
+      border: 1px solid #d5e3d8;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .wh-image-box img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Placeholder visuel tant que tu n'as pas mis d'image */
+    .wh-image-placeholder {
+      padding: 46px 20px;
+      text-align: center;
+      color: #4b6352;
+      font-size: 0.92rem;
+    }
+
+    .wh-image-placeholder strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .wh-watermark {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background: rgba(130, 170, 94, 0.88);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-top-left-radius: 3px;
+    }
+
+    /* ===== ÉTAPES NUMÉROTÉES (1, 2, 3, 4...) ===== */
+    .step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid #f0f1ef;
+    }
+
+    .step:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .step-number {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: #4b5563;
+      line-height: 0.95;
+      min-width: 30px;
+      user-select: none;
+    }
+
+    .step-body {
+      flex: 1;
+    }
+
+    .step-text {
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+      color: #222222;
+    }
+
+    .step-body ul {
+      margin-left: 20px;
+      color: #374151;
+      font-size: 0.95rem;
+    }
+
+    .step-body li {
+      margin-bottom: 8px;
+    }
+
+    /* ===== ENCARTS CONSEILS & AVERTISSEMENTS ===== */
+    .box-tips {
+      background-color: #f7faf5;
+      border-left: 4px solid #5b823b;
+      padding: 18px 20px;
+      border-radius: 3px;
+      margin-bottom: 16px;
+    }
+
+    .box-tips h3 {
+      color: #5b823b;
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .box-warnings {
+      background-color: #fef8f6;
+      border-left: 4px solid #d97706;
+      padding: 18px 20px;
+      border-radius: 3px;
+    }
+
+    .box-warnings h3 {
+      color: #b45309;
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .box-tips ul,
+    .box-warnings ul {
+      margin-left: 18px;
+      font-size: 0.95rem;
+    }
+
+    .box-tips li,
+    .box-warnings li {
+      margin-bottom: 7px;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 20px 16px;
+      }
+      h1 {
+        font-size: 1.55rem;
+      }
+      .wh-search-fake {
+        display: none;
+      }
+      .part-header .btn-green {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRE DU HAUT -->
+  <header class="wh-header">
+    <a href="#" class="wh-logo">wiki<span>How</span></a>
+    <div class="wh-search-fake">
+      <span>Comment vivre avec Mattéo...</span>
+      <span>🔍</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= EN-TÊTE ARTICLE ================= -->
+    <section class="card">
+      <div class="breadcrumb">COUPLE ET RELATIONS » MANUEL D'UTILISATION OFFICIEL</div>
+      <h1>Comment appréhender la vie avec Mattéo</h1>
+      <div class="meta">
+        Co-écrit par <strong>L'équipe d'experts du couple</strong><span class="verified-badge">✓</span><br>
+        Dernière mise à jour : Décembre 2026 &nbsp;☑️ Approuvé par la rédaction
+      </div>
+
+      <div class="actions-row">
+        <button class="btn-green" onclick="window.print()">⬇ Télécharger PDF</button>
+        <div class="btn-outline">🔗 Partager</div>
+      </div>
+
+      <!-- Sommaire (liens rapides vers les parties) -->
+      <div class="toc-links">
+        <a href="#partie-1">[Titre Partie 1]</a>
+        <span>|</span>
+        <a href="#partie-2">[Titre Partie 2]</a>
+        <span>|</span>
+        <a href="#partie-3">[Titre Partie 3]</a>
+        <span>|</span>
+        <a href="#conseils">Conseils</a>
+        <span>|</span>
+        <a href="#avertissements">Avertissements</a>
+      </div>
+
+      <p class="intro-text">
+        [Écris ici ton petit paragraphe d'introduction façon wikiHow : explique pourquoi ce guide existe et en quoi suivre ces étapes garantit une cohabitation réussie et pleine de bonheur avec Mattéo.]
+      </p>
+    </section>
+
+    <!-- ================= PARTIE 1 ================= -->
+    <section class="card" id="partie-1">
+      <div class="part-header">
+        <div class="part-title-group">
+          <div class="part-badge">
+            <span class="small">Partie</span>
+            <span class="num">1</span>
+          </div>
+          <h2>[Titre de la Partie 1]</h2>
+        </div>
+        <button class="btn-green" onclick="window.print()">⬇ Télécharger PDF</button>
+      </div>
+
+      <!-- ÉTAPE 1 -->
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-body">
+          <!-- Image de l'étape 1 (remplace le placeholder par <img src="ton-image.jpg" alt=""> ou supprime .wh-image-box si pas d'image) -->
+          <div class="wh-image-box">
+            <div class="wh-image-placeholder">
+              <strong>🖼️ Emplacement Image — Partie 1, Étape 1</strong>
+              Remplace ce bloc par &lt;img src="ton-image.jpg"&gt; (ou supprime .wh-image-box)
+            </div>
+            <div class="wh-watermark">wikiHow to Live with Mattéo</div>
+          </div>
+
+          <p class="step-text">
+            <strong>[Titre de l'étape 1 en gras.]</strong> [Paragraphe principal d'explication pour cette étape.]
+          </p>
+          <ul>
+            <li>[Proposition / sous-point 1]</li>
+            <li>[Proposition / sous-point 2]</li>
+            <li>[Proposition / sous-point 3]</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ÉTAPE 2 -->
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-body">
+          <p class="step-text">
+            <strong>[Titre de l'étape 2 en gras.]</strong> [Paragraphe principal d'explication pour cette étape.]
+          </p>
+          <ul>
+            <li>[Proposition / sous-point 1]</li>
+            <li>[Proposition / sous-point 2]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PARTIE 2 ================= -->
+    <section class="card" id="partie-2">
+      <div class="part-header">
+        <div class="part-title-group">
+          <div class="part-badge">
+            <span class="small">Partie</span>
+            <span class="num">2</span>
+          </div>
+          <h2>[Titre de la Partie 2]</h2>
+        </div>
+        <button class="btn-green" onclick="window.print()">⬇ Télécharger PDF</button>
+      </div>
+
+      <!-- ÉTAPE 1 DE LA PARTIE 2 -->
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-body">
+          <div class="wh-image-box">
+            <div class="wh-image-placeholder">
+              <strong>🖼️ Emplacement Image — Partie 2, Étape 1</strong>
+              Remplace ce bloc par &lt;img src="ton-image.jpg"&gt; (ou supprime .wh-image-box)
+            </div>
+            <div class="wh-watermark">wikiHow to Live with Mattéo</div>
+          </div>
+
+          <p class="step-text">
+            <strong>[Titre de l'étape 1 en gras.]</strong> [Paragraphe principal d'explication.]
+          </p>
+          <ul>
+            <li>[Proposition / sous-point 1]</li>
+            <li>[Proposition / sous-point 2]</li>
+            <li>[Proposition / sous-point 3]</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ÉTAPE 2 DE LA PARTIE 2 -->
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-body">
+          <p class="step-text">
+            <strong>[Titre de l'étape 2 en gras.]</strong> [Paragraphe principal d'explication.]
+          </p>
+          <ul>
+            <li>[Proposition / sous-point 1]</li>
+            <li>[Proposition / sous-point 2]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PARTIE 3 ================= -->
+    <section class="card" id="partie-3">
+      <div class="part-header">
+        <div class="part-title-group">
+          <div class="part-badge">
+            <span class="small">Partie</span>
+            <span class="num">3</span>
+          </div>
+          <h2>[Titre de la Partie 3]</h2>
+        </div>
+        <button class="btn-green" onclick="window.print()">⬇ Télécharger PDF</button>
+      </div>
+
+      <!-- ÉTAPE 1 DE LA PARTIE 3 -->
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-body">
+          <div class="wh-image-box">
+            <div class="wh-image-placeholder">
+              <strong>🖼️ Emplacement Image — Partie 3, Étape 1</strong>
+              Remplace ce bloc par &lt;img src="ton-image.jpg"&gt; (ou supprime .wh-image-box)
+            </div>
+            <div class="wh-watermark">wikiHow to Live with Mattéo</div>
+          </div>
+
+          <p class="step-text">
+            <strong>[Titre de l'étape 1 en gras.]</strong> [Paragraphe principal d'explication.]
+          </p>
+          <ul>
+            <li>[Proposition / sous-point 1]</li>
+            <li>[Proposition / sous-point 2]</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ÉTAPE 2 DE LA PARTIE 3 -->
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-body">
+          <p class="step-text">
+            <strong>[Titre de l'étape 2 en gras.]</strong> [Paragraphe principal d'explication.]
+          </p>
+          <ul>
+            <li>[Proposition / sous-point 1]</li>
+            <li>[Proposition / sous-point 2]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONSEILS & AVERTISSEMENTS ================= -->
+    <section class="card">
+      <div class="box-tips" id="conseils">
+        <h3>💡 Conseils</h3>
+        <ul>
+          <li>[Conseil pratique n°1]</li>
+          <li>[Conseil pratique n°2]</li>
+        </ul>
+      </div>
+
+      <div class="box-warnings" id="avertissements">
+        <h3>⚠️ Avertissements</h3>
+        <ul>
+          <li>[Avertissement drôle n°1]</li>
+          <li>[Avertissement drôle n°2]</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
