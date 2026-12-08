@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Table des Savoirs — Jour 13</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #071318;
+      --bg-grad: radial-gradient(circle at 50% 25%, #102a33 0%, #071318 72%);
+      --card-bg: rgba(13, 27, 33, 0.92);
+      --card-border: rgba(255, 255, 255, 0.09);
+      --text-main: #f3f7f9;
+      --text-muted: #93a7b0;
+      --cyan: #22d3ee;
+      --cyan-dark: #0891b2;
+      --red: #fb5b68;
+      --red-dark: #e11d48;
+      --green: #22c55e;
+      --gold: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== NAVBAR ===== */
+    .topbar {
+      background: rgba(6, 14, 18, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .logo-mini {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .logo-mini span.accent {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: #ffffff;
+      color: #071318;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .badge-free {
+      background: #0e7490;
+      color: #e0f2fe;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+
+    /* ===== MAIN WRAPPER ===== */
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== MENU PRINCIPAL ===== */
+    .home-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 12px 0;
+    }
+
+    .hero-showcase {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .mascot-svg {
+      width: 126px;
+      height: 146px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+      transition: transform 0.25s ease;
+    }
+
+    .mascot-svg:hover {
+      transform: translateY(-4px) rotate(-2deg);
+    }
+
+    .title-stack {
+      text-align: left;
+    }
+
+    .title-stack .kicker {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .game-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 0.98;
+      color: var(--cyan);
+      text-shadow: 0 4px 0 #0b3b49, 0 10px 24px rgba(0, 0, 0, 0.5);
+      text-transform: uppercase;
+    }
+
+    .game-title span.sub {
+      display: block;
+      color: #38bdf8;
+      font-size: 0.72em;
+    }
+
+    .subtitle-line {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #dbeafe;
+      margin-top: 2px;
+    }
+
+    .mode-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn-mode {
+      border: none;
+      border-radius: 999px;
+      padding: 15px 30px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      min-width: 220px;
+    }
+
+    .btn-mode:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn-mode:active {
+      transform: translateY(0);
+    }
+
+    .btn-abordable {
+      background: linear-gradient(180deg, #2dd4bf 0%, #06b6d4 100%);
+      color: #041318;
+      box-shadow: 0 6px 0 #0e7490, 0 12px 24px rgba(6, 182, 212, 0.25);
+    }
+
+    .btn-expert {
+      background: linear-gradient(180deg, #fb7185 0%, #f43f5e 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #9f1239, 0 12px 24px rgba(244, 63, 94, 0.25);
+    }
+
+    .mode-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      max-width: 520px;
+    }
+
+    /* ===== QUESTION CARD ===== */
+    .quiz-card {
+      background: var(--card-bg);
+      border: 1.5px solid rgba(132, 204, 22, 0.55);
+      border-radius: 18px;
+      padding: 28px 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .quiz-date {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .quiz-mode-label {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.7rem;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+
+    .q-progress-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .q-dot.done {
+      background: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .q-dot.current {
+      outline: 2px solid #ffffff;
+      outline-offset: 1px;
+    }
+
+    .timer-box {
+      text-align: right;
+    }
+
+    .timer-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.3rem;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .timer-num.urgent {
+      color: var(--red);
+    }
+
+    .timer-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .question-prompt {
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #f8fafc;
+      margin-bottom: 22px;
+    }
+
+    .answer-input-wrap {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      border-bottom: 4px solid var(--green);
+    }
+
+    .answer-input-wrap.locked {
+      background: #cbd5e1;
+      border-bottom-color: var(--gold);
+    }
+
+    .answer-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #475569;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .answer-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      outline: none;
+    }
+
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-primary-light {
+      background: #ffffff;
+      color: #071318;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-primary-light:hover {
+      background: #e2e8f0;
+    }
+
+    .quiz-footnote {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ===== BONUS SELECTION SCREEN ===== */
+    .bonus-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .bonus-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .page-heading {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .answers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .answer-row {
+      background: rgba(226, 232, 240, 0.94);
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 2px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .answer-row.bonus-active {
+      background: #fef9c3;
+      border-color: var(--gold);
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .q-badge-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #94a3b8;
+      color: #ffffff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+
+    .q-badge-icon.ok {
+      background: var(--green);
+    }
+
+    .q-badge-icon.ko {
+      background: var(--red);
+    }
+
+    .row-q-title {
+      font-size: 0.82rem;
+      color: #475569;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-user-ans {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .row-expected {
+      font-size: 0.78rem;
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    .star-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #64748b;
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .star-toggle.selected {
+      background: var(--gold);
+      border-color: #eab308;
+      color: #0f172a;
+      transform: scale(1.05);
+    }
+
+    .bonus-sidebar {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 22px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .bonus-sidebar h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .bonus-count {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .star-slots {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .star-slot {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    .star-slot.filled {
+      border-style: solid;
+      border-color: var(--gold);
+      background: rgba(250, 204, 21, 0.16);
+      color: var(--gold);
+    }
+
+    .rule-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .rule-list strong.plus {
+      color: #4ade80;
+    }
+
+    .rule-list strong.minus {
+      color: #fb7185;
+    }
+
+    .btn-lock {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 18px;
+      background: linear-gradient(180deg, #22d3ee 0%, #06b6d4 100%);
+      color: #041318;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .btn-lock:hover {
+      filter: brightness(1.06);
+    }
+
+    /* ===== RESULTS & REVEAL ===== */
+    .reveal-banner {
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: #cffafe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .score-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .score-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .score-big {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 3rem;
+      color: var(--gold);
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .score-big span {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.1rem;
+      color: #ffffff;
+    }
+
+    .stat-box span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .pts-badge {
+      text-align: right;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .pts-badge.pos { color: #16a34a; }
+    .pts-badge.neg { color: #dc2626; }
+    .pts-badge.neu { color: #64748b; }
+
+    .pts-sub {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .hidden-reveal {
+      opacity: 0.35;
+      filter: blur(1.5px);
+    }
+
+    .revealed-anim {
+      animation: popReveal 0.32s ease forwards;
+    }
+
+    @keyframes popReveal {
+      from { opacity: 0.3; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="brand-nav">
+      <a class="logo-mini" onclick="goHome()">
+        <span>LA TABLE</span>
+        <span class="accent">DES SAVOIRS</span>
+      </a>
+      <nav class="nav-links">
+        <button class="nav-btn active" id="nav-quiz" onclick="goHome()">Quiz du jour</button>
+        <button class="nav-btn" id="nav-rules" onclick="openRulesInfo()">Bonus & Règles</button>
+      </nav>
+    </div>
+    <div class="user-pill">
+      <span>Loulou • Jour 13</span>
+      <span class="badge-free">Avent 2026</span>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- ===== SCREEN 1 : MENU PRINCIPAL ===== -->
+    <section class="screen active" id="screen-home">
+      <div class="home-center">
+        <div class="hero-showcase">
+          <!-- Mascotte cubique à lunettes et bouton rouge -->
+          <svg class="mascot-svg" viewBox="0 0 140 160" xmlns="http://www.w3.org/2000/svg" aria-label="Mascotte Table des Savoirs">
+            <!-- Bras gauche -->
+            <path d="M26 78 C10 74, 8 54, 18 48" stroke="#60a5fa" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <circle cx="19" cy="46" r="9" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2.5"/>
+            <!-- Bras droit -->
+            <path d="M114 78 C130 74, 132 54, 122 48" stroke="#60a5fa" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <circle cx="121" cy="46" r="9" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2.5"/>
+            <!-- Jambes -->
+            <rect x="44" y="114" width="12" height="28" rx="4" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2.5"/>
+            <path d="M36 142 H62 L66 148 H34 Z" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+            <rect x="84" y="114" width="12" height="28" rx="4" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2.5"/>
+            <path d="M76 142 H102 L106 148 H74 Z" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+            <!-- Bouton rouge sur la tête -->
+            <rect x="62" y="28" width="16" height="10" rx="2" fill="#475569"/>
+            <path d="M44 28 C44 12, 96 12, 96 28 Z" fill="#f43f5e" stroke="#881337" stroke-width="2.5"/>
+            <ellipse cx="62" cy="19" rx="7" ry="3.5" fill="#fda4af" opacity="0.7"/>
+            <!-- Corps cube -->
+            <rect x="28" y="38" width="84" height="78" rx="12" fill="url(#cubeGrad)" stroke="#0f172a" stroke-width="3"/>
+            <line x1="70" y1="38" x2="70" y2="116" stroke="#0284c7" stroke-width="2" opacity="0.55"/>
+            <!-- Lunettes -->
+            <circle cx="52" cy="72" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="88" cy="72" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+            <line x1="66" y1="72" x2="74" y2="72" stroke="#0f172a" stroke-width="3"/>
+            <!-- Yeux et sourire -->
+            <circle cx="54" cy="72" r="4.5" fill="#0f172a"/>
+            <circle cx="86" cy="72" r="4.5" fill="#0f172a"/>
+            <path d="M62 94 Q70 102 78 94" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="cubeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <div class="title-stack">
+            <div class="kicker">Édition Spéciale Jour 13</div>
+            <h1 class="game-title">
+              La Table
+              <span class="sub">Des Savoirs</span>
+            </h1>
+            <p class="subtitle-line">Deux modes disponibles • 3 étoiles bonus (+30 / -30)</p>
+          </div>
+        </div>
+
+        <div class="mode-buttons">
+          <button class="btn-mode btn-abordable" onclick="startQuiz('abordable')">
+            Jouer en Abordable
+          </button>
+          <button class="btn-mode btn-expert" onclick="startQuiz('expert')">
+            Jouer en Expert
+          </button>
+        </div>
+
+        <p class="mode-note">
+          Les deux modes sont débloqués ! À la fin, place tes <strong>3 bonus</strong> puis verrouille : tes points se révèlent <strong>un par un</strong> (+30 si juste, -30 si faux).
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 2 : QUESTION EN COURS ===== -->
+    <section class="screen" id="screen-quiz">
+      <div class="quiz-card">
+        <div class="quiz-top">
+          <div>
+            <div class="quiz-date">JOUR 13 • DÉCEMBRE 2026</div>
+            <div class="quiz-mode-label" id="q-mode-title">Abordable</div>
+            <div class="q-progress-dots" id="q-dots"></div>
+          </div>
+          <div class="timer-box">
+            <div class="timer-num" id="q-timer">25</div>
+            <div class="timer-label">Secondes restantes</div>
+          </div>
+        </div>
+
+        <p class="question-prompt" id="q-text"></p>
+
+        <div class="answer-input-wrap" id="ans-box">
+          <label class="answer-label" for="ans-input">Votre réponse :</label>
+          <input
+            type="text"
+            id="ans-input"
+            class="answer-input"
+            placeholder="Tape ta réponse puis appuie sur Entrée..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn-secondary" onclick="skipQuestion()">Passer &raquo;</button>
+          <button class="btn-primary-light" onclick="submitQuestion()">Valider la réponse</button>
+        </div>
+
+        <p class="quiz-footnote">
+          Une fois la réponse validée ou la question passée, tu passes à la suivante. Les majuscules ne sont pas prises en compte.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 3 : CHOIX DES 3 BONUS ===== -->
+    <section class="screen" id="screen-bonus">
+      <div class="section-kicker" id="bonus-kicker">QUIZ DU JOUR 13 • ABORDABLE</div>
+      <h2 class="page-heading">Choisissez vos bonus</h2>
+
+      <div class="bonus-layout">
+        <div>
+          <div class="section-kicker" style="margin-bottom: 10px;">Vos réponses</div>
+          <div class="answers-list" id="bonus-list"></div>
+        </div>
+
+        <aside class="bonus-sidebar">
+          <h3>Vos bonus</h3>
+          <div class="bonus-count" id="bonus-counter">0 / 3 placés</div>
+
+          <div class="star-slots" id="star-slots">
+            <div class="star-slot">★</div>
+            <div class="star-slot">★</div>
+            <div class="star-slot">★</div>
+          </div>
+
+          <ul class="rule-list">
+            <li>★ Placez jusqu'à <strong>3 bonus</strong> sur les réponses dont vous êtes sûre.</li>
+            <li>% Bonus validé : <strong class="plus">+30 pts</strong> supplémentaires sur la question.</li>
+            <li>! Bonus raté : <strong class="minus">-30 pts</strong> si la réponse est fausse.</li>
+          </ul>
+
+          <button class="btn-lock" onclick="lockAndReveal()">
+            Verrouiller et voir les résultats
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 4 : RÉSULTATS RÉVÉLÉS UN PAR UN ===== -->
+    <section class="screen" id="screen-results">
+      <div class="reveal-banner" id="reveal-banner">
+        <span id="reveal-status">Révélation des scores en cours...</span>
+        <button class="btn-secondary" id="btn-skip-reveal" onclick="revealAllNow()">Tout afficher</button>
+      </div>
+
+      <div class="bonus-layout">
+        <div>
+          <div class="section-kicker" id="res-kicker">VOS RÉSULTATS</div>
+          <h2 class="page-heading" style="margin-bottom: 12px;">Détail question par question</h2>
+          <div class="answers-list" id="results-list"></div>
+        </div>
+
+        <aside class="bonus-sidebar">
+          <div class="score-kicker" id="res-mode-kicker">SCORE FINAL • ABORDABLE</div>
+          <div class="score-big" id="final-score">0 <span>pts</span></div>
+
+          <div class="stats-strip">
+            <div class="stat-box">
+              <strong id="stat-correct">0/10</strong>
+              <span>bonnes rép.</span>
+            </div>
+            <div class="stat-box">
+              <strong id="stat-bonus">0/3</strong>
+              <span>bonus</span>
+            </div>
+            <div class="stat-box">
+              <strong id="stat-accuracy">0%</strong>
+              <span>précision</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button class="btn-lock" onclick="goHome()">Rejouer / Changer de mode</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // PERSONNALISE TES QUESTIONS ICI (10 questions par mode : abordable & expert)
+    // =========================================================================
+    const QUESTIONS = {
+      abordable: [
+        { q: "Dans quelle ville Mattéo fait-il son échange universitaire en automne 2026 ?", answers: ["sofia"], hint: "Capitale de la Bulgarie" },
+        { q: "Quel est le nom du chien ou du personnage souvent taquiné dans vos blagues d'attestation ?", answers: ["loulou"], hint: "4 lettres" },
+        { q: "Quel sport ou activité Mattéo pratique régulièrement en courant ?", answers: ["course", "course a pied", "running", "jogging"], hint: "En baskets" },
+        { q: "Quel est le prénom de Mattéo ?", answers: ["matteo", "mattéo"], hint: "Avec deux t" },
+        { q: "Quelle boisson chaude accompagne souvent les sessions de travail ou détente ?", answers: ["cafe", "café", "the", "thé"], hint: "Matin ou pause" },
+        { q: "Quel mois célèbre-t-on le calendrier de l'Avent ?", answers: ["decembre", "décembre"], hint: "Dernier mois de l'année" },
+        { q: "Quel pays est célèbre pour la tour Eiffel et les croissants ?", answers: ["france"], hint: "Votre pays" },
+        { q: "Combien de jours comporte généralement un calendrier de l'Avent classique ?", answers: ["24", "vingt-quatre", "vingt quatre"], hint: "Jusqu'au 24 décembre" },
+        { q: "Quelle couleur est associée au bouton de la mascotte sur le menu ?", answers: ["rouge"], hint: "Comme un bouton d'alarme" },
+        { q: "Combien de bonus étoiles maximum peut-on placer à la fin d'une partie ?", answers: ["3", "trois"], hint: "Entre 1 et 5" }
+      ],
+      expert: [
+        { q: "Quelle est la ville de naissance de Mattéo dans le Nord de la France ?", answers: ["boulogne-sur-mer", "boulogne sur mer", "boulogne"], hint: "Côte d'Opale" },
+        { q: "En quelle année est né Mattéo ?", answers: ["2003"], hint: "Début des années 2000" },
+        { q: "Quel est le nom de la famille de logiciels de simulation multi-physiques (éléments finis) ?", answers: ["comsol"], hint: "Commence par COM" },
+        { q: "Quel langage ou environnement de calcul scientifique est très utilisé en ingénierie (avec Simulink) ?", answers: ["matlab"], hint: "6 lettres" },
+        { q: "Quel composant électronique de puissance ou de logique est fabriqué en salle blanche sur silicium ?", answers: ["transistor", "pmos", "mosfet"], hint: "Base de la microélectronique" },
+        { q: "Dans un quiz type Table des Savoirs, combien rapporte un bonus sur une mauvaise réponse ?", answers: ["-30", "moins 30"], hint: "Négatif" },
+        { q: "Combien rapporte un bonus validé sur une bonne réponse dans vos règles ?", answers: ["+30", "30", "plus 30"], hint: "Positif" },
+        { q: "Quel est le nom de la capitale bulgare où se trouve l'université technique ?", answers: ["sofia"], hint: "Déjà croisée en mode Abordable" },
+        { q: "Quel est le numéro de ce jour dans le calendrier de l'Avent ?", answers: ["13", "treize"], hint: "Entre 12 et 14" },
+        { q: "Quel est le nom de famille de Mattéo ?", answers: ["duquesnoy"], hint: "9 lettres" }
+      ]
+    };
+
+    const BASE_POINTS = 100;
+    const BONUS_DELTA = 30;
+    const MAX_BONUSES = 3;
+    const QUESTION_SECONDS = 25;
+
+    let currentMode = "abordable";
+    let qIndex = 0;
+    let userAnswers = [];
+    let bonusIndices = new Set();
+    let timerId = null;
+    let timeLeft = QUESTION_SECONDS;
+    let revealTimers = [];
+
+    function normalize(str) {
+      return (str || "")
+        .toString()
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function goHome() {
+      clearInterval(timerId);
+      clearRevealTimers();
+      document.getElementById("nav-quiz").classList.add("active");
+      document.getElementById("nav-rules").classList.remove("active");
+      showScreen("screen-home");
+    }
+
+    function openRulesInfo() {
+      alert(
+        "Règles Jour 13 — La Table des Savoirs :\n" +
+        "• Modes Abordable et Expert disponibles librement.\n" +
+        "• Répondez aux 10 questions avant la fin du chrono.\n" +
+        "• Placez jusqu'à 3 bonus (★) : +30 pts si bonne réponse, -30 pts si fausse.\n" +
+        "• Après verrouillage, vos scores se révèlent un par un !"
+      );
+    }
+
+    function startQuiz(mode) {
+      clearInterval(timerId);
+      clearRevealTimers();
+      currentMode = mode;
+      qIndex = 0;
+      userAnswers = Array(QUESTIONS[mode].length).fill("");
+      bonusIndices = new Set();
+
+      document.getElementById("q-mode-title").textContent =
+        mode === "abordable" ? "Quiz Abordable" : "Quiz Expert";
+
+      showScreen("screen-quiz");
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const list = QUESTIONS[currentMode];
+      const item = list[qIndex];
+
+      document.getElementById("q-text").textContent = `${qIndex + 1}. ${item.q}`;
+      const input = document.getElementById("ans-input");
+      input.value = "";
+      input.focus();
+
+      renderDots(list.length);
+      startTimer();
+    }
+
+    function renderDots(total) {
+      const dotsEl = document.getElementById("q-dots");
+      dotsEl.innerHTML = "";
+      for (let i = 0; i < total; i++) {
+        const d = document.createElement("span");
+        d.className = "q-dot";
+        if (i < qIndex) d.classList.add("done");
+        if (i === qIndex) d.classList.add("current");
+        dotsEl.appendChild(d);
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timeLeft = QUESTION_SECONDS;
+      const timerEl = document.getElementById("q-timer");
+      timerEl.textContent = timeLeft;
+      timerEl.classList.remove("urgent");
+
+      timerId = setInterval(() => {
+        timeLeft--;
+        timerEl.textContent = Math.max(0, timeLeft);
+        if (timeLeft <= 5) {
+          timerEl.classList.add("urgent");
+        }
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          advanceQuestion(document.getElementById("ans-input").value);
+        }
+      }, 1000);
+    }
+
+    function submitQuestion() {
+      clearInterval(timerId);
+      advanceQuestion(document.getElementById("ans-input").value);
+    }
+
+    function skipQuestion() {
+      clearInterval(timerId);
+      advanceQuestion("");
+    }
+
+    function advanceQuestion(rawVal) {
+      userAnswers[qIndex] = rawVal.trim();
+      qIndex++;
+      if (qIndex < QUESTIONS[currentMode].length) {
+        loadQuestion();
+      } else {
+        openBonusScreen();
+      }
+    }
+
+    document.getElementById("ans-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitQuestion();
+      }
+    });
+
+    // ===== BONUS SCREEN =====
+    function isCorrect(qObj, rawAns) {
+      const normUser = normalize(rawAns);
+      if (!normUser) return false;
+      return qObj.answers.some(a => normalize(a) === normUser);
+    }
+
+    function openBonusScreen() {
+      const modeLabel = currentMode === "abordable" ? "ABORDABLE" : "EXPERT";
+      document.getElementById("bonus-kicker").textContent = `QUIZ DU JOUR 13 • ${modeLabel}`;
+      renderBonusList();
+      updateBonusSidebar();
+      showScreen("screen-bonus");
+    }
+
+    function renderBonusList() {
+      const listEl = document.getElementById("bonus-list");
+      listEl.innerHTML = "";
+
+      QUESTIONS[currentMode].forEach((qObj, idx) => {
+        const hasBonus = bonusIndices.has(idx);
+        const row = document.createElement("div");
+        row.className = "answer-row" + (hasBonus ? " bonus-active" : "");
+
+        const userText = userAnswers[idx] ? userAnswers[idx] : "Pas de réponse";
+
+        row.innerHTML = `
+          <div class="row-left">
+            <div class="q-badge-icon">${idx + 1}</div>
+            <div style="min-width:0;">
+              <div class="row-q-title">${idx + 1}. ${qObj.q}</div>
+              <div class="row-user-ans">${escapeHtml(userText)}</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="star-toggle ${hasBonus ? "selected" : ""}"
+            title="Placer ou retirer un bonus"
+            onclick="toggleBonus(${idx})"
+          >★</button>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    function toggleBonus(idx) {
+      if (bonusIndices.has(idx)) {
+        bonusIndices.delete(idx);
+      } else {
+        if (bonusIndices.size >= MAX_BONUSES) {
+          return;
+        }
+        bonusIndices.add(idx);
+      }
+      renderBonusList();
+      updateBonusSidebar();
+    }
+
+    function updateBonusSidebar() {
+      document.getElementById("bonus-counter").textContent =
+        `${bonusIndices.size} / ${MAX_BONUSES} placés`;
+
+      const slots = document.querySelectorAll("#star-slots .star-slot");
+      slots.forEach((slot, i) => {
+        slot.classList.toggle("filled", i < bonusIndices.size);
+      });
+    }
+
+    // ===== LOCK & REVEAL ONE BY ONE =====
+    function clearRevealTimers() {
+      revealTimers.forEach(id => clearTimeout(id));
+      revealTimers = [];
+    }
+
+    function computeQuestionBreakdown() {
+      return QUESTIONS[currentMode].map((qObj, idx) => {
+        const ok = isCorrect(qObj, userAnswers[idx]);
+        const hasBonus = bonusIndices.has(idx);
+        let pts = ok ? BASE_POINTS : 0;
+        let bonusDelta = 0;
+
+        if (hasBonus) {
+          bonusDelta = ok ? BONUS_DELTA : -BONUS_DELTA;
+          pts += bonusDelta;
+        }
+
+        return {
+          idx,
+          qObj,
+          userText: userAnswers[idx] || "Pas de réponse",
+          ok,
+          hasBonus,
+          bonusDelta,
+          pts
+        };
+      });
+    }
+
+    function lockAndReveal() {
+      clearRevealTimers();
+      const breakdown = computeQuestionBreakdown();
+      const modeLabel = currentMode === "abordable" ? "ABORDABLE" : "EXPERT";
+
+      document.getElementById("res-kicker").textContent = `QUIZ DU JOUR 13 • ${modeLabel}`;
+      document.getElementById("res-mode-kicker").textContent = `SCORE • ${modeLabel}`;
+      document.getElementById("reveal-banner").style.display = "flex";
+      document.getElementById("btn-skip-reveal").style.display = "inline-block";
+      document.getElementById("reveal-status").textContent =
+        "Verrouillé ! Révélation des réponses et du score une par une...";
+
+      const resultsList = document.getElementById("results-list");
+      resultsList.innerHTML = "";
+
+      breakdown.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "answer-row hidden-reveal";
+        row.id = `res-row-${item.idx}`;
+
+        const iconClass = item.ok ? "ok" : "ko";
+        const iconSymbol = item.ok ? "✓" : "✕";
+        const expectedLabel = item.qObj.answers[0];
+
+        row.innerHTML = `
+          <div class="row-left">
+            <div class="q-badge-icon ${iconClass}">${iconSymbol}</div>
+            <div style="min-width:0;">
+              <div class="row-q-title">${item.idx + 1}. ${item.qObj.q}</div>
+              <div class="row-user-ans">${escapeHtml(item.userText)}</div>
+              ${!item.ok ? `<div class="row-expected">Attendu : <strong>${escapeHtml(expectedLabel)}</strong></div>` : ""}
+            </div>
+          </div>
+          <div class="pts-badge ${item.pts > 0 ? "pos" : item.pts < 0 ? "neg" : "neu"}">
+            ${item.pts > 0 ? "+" + item.pts : item.pts} pts
+            ${item.hasBonus ? `<span class="pts-sub">★ ${item.bonusDelta > 0 ? "+30" : "-30"} bonus</span>` : ""}
+          </div>
+        `;
+        resultsList.appendChild(row);
+      });
+
+      document.getElementById("final-score").innerHTML = `0 <span>pts</span>`;
+      document.getElementById("stat-correct").textContent = `0/${breakdown.length}`;
+      document.getElementById("stat-bonus").textContent = `0/${MAX_BONUSES}`;
+      document.getElementById("stat-accuracy").textContent = `0%`;
+
+      showScreen("screen-results");
+
+      let runningScore = 0;
+      let runningCorrect = 0;
+      let runningBonusCount = 0;
+
+      breakdown.forEach((item, i) => {
+        const t = setTimeout(() => {
+          const rowEl = document.getElementById(`res-row-${item.idx}`);
+          if (rowEl) {
+            rowEl.classList.remove("hidden-reveal");
+            rowEl.classList.add("revealed-anim");
+          }
+          runningScore += item.pts;
+          if (item.ok) runningCorrect++;
+          if (item.hasBonus) runningBonusCount++;
+
+          updateScoreSummary(runningScore, runningCorrect, breakdown.length, runningBonusCount);
+
+          if (i === breakdown.length - 1) {
+            document.getElementById("reveal-status").textContent = "Tous les résultats sont révélés !";
+            document.getElementById("btn-skip-reveal").style.display = "none";
+          }
+        }, (i + 1) * 550);
+
+        revealTimers.push(t);
+      });
+    }
+
+    function revealAllNow() {
+      clearRevealTimers();
+      const breakdown = computeQuestionBreakdown();
+      let totalScore = 0;
+      let totalCorrect = 0;
+
+      breakdown.forEach((item) => {
+        const rowEl = document.getElementById(`res-row-${item.idx}`);
+        if (rowEl) {
+          rowEl.classList.remove("hidden-reveal");
+          rowEl.classList.add("revealed-anim");
+        }
+        totalScore += item.pts;
+        if (item.ok) totalCorrect++;
+      });
+
+      updateScoreSummary(totalScore, totalCorrect, breakdown.length, bonusIndices.size);
+      document.getElementById("reveal-status").textContent = "Tous les résultats sont révélés !";
+      document.getElementById("btn-skip-reveal").style.display = "none";
+    }
+
+    function updateScoreSummary(score, correctCount, totalQ, bonusCount) {
+      document.getElementById("final-score").innerHTML = `${score} <span>pts</span>`;
+      document.getElementById("stat-correct").textContent = `${correctCount}/${totalQ}`;
+      document.getElementById("stat-bonus").textContent = `${bonusCount}/${MAX_BONUSES}`;
+      const pct = totalQ > 0 ? Math.round((correctCount / totalQ) * 100) : 0;
+      document.getElementById("stat-accuracy").textContent = `${pct}%`;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
