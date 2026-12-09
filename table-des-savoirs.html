@@ -1016,7 +1016,7 @@
         }
       ]
     };
-
+    
     const BASE_POINTS = 100;
     const BONUS_DELTA = 30;
     const MAX_BONUSES = 3;
@@ -1029,7 +1029,11 @@
     let timerId = null;
     let timeLeft = QUESTION_SECONDS;
     let revealTimers = [];
-
+    let completedModes = {
+      abordable: null, // contiendra { score, correctCount, totalQ, breakdown }
+      expert: null
+    };
+    
     function normalize(str) {
       return (str || "")
         .toString()
