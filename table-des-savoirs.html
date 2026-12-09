@@ -932,28 +932,88 @@
     // =========================================================================
     const QUESTIONS = {
       abordable: [
-        { q: "Dans quelle ville Mattéo fait-il son échange universitaire en automne 2026 ?", answers: ["sofia"], hint: "Capitale de la Bulgarie" },
-        { q: "Quel est le nom du chien ou du personnage souvent taquiné dans vos blagues d'attestation ?", answers: ["loulou"], hint: "4 lettres" },
-        { q: "Quel sport ou activité Mattéo pratique régulièrement en courant ?", answers: ["course", "course a pied", "running", "jogging"], hint: "En baskets" },
-        { q: "Quel est le prénom de Mattéo ?", answers: ["matteo", "mattéo"], hint: "Avec deux t" },
-        { q: "Quelle boisson chaude accompagne souvent les sessions de travail ou détente ?", answers: ["cafe", "café", "the", "thé"], hint: "Matin ou pause" },
-        { q: "Quel mois célèbre-t-on le calendrier de l'Avent ?", answers: ["decembre", "décembre"], hint: "Dernier mois de l'année" },
-        { q: "Quel pays est célèbre pour la tour Eiffel et les croissants ?", answers: ["france"], hint: "Votre pays" },
-        { q: "Combien de jours comporte généralement un calendrier de l'Avent classique ?", answers: ["24", "vingt-quatre", "vingt quatre"], hint: "Jusqu'au 24 décembre" },
-        { q: "Quelle couleur est associée au bouton de la mascotte sur le menu ?", answers: ["rouge"], hint: "Comme un bouton d'alarme" },
-        { q: "Combien de bonus étoiles maximum peut-on placer à la fin d'une partie ?", answers: ["3", "trois"], hint: "Entre 1 et 5" }
+        {
+          q: "Combien compte-t-on généralement d'os dans le squelette d'un être humain adulte ?",
+          answers: ["206", "deux cent six", "deux-cent-six"]
+        },
+        {
+          q: "Quel pays ou ensemble politique composé de quatre nations contient les cinq voyelles (a, e, i, o, u) dans son nom complet en français ?",
+          answers: ["royaume-uni", "royaume uni"]
+        },
+        {
+          q: "Quelle cité portuaire de la Côte d'Opale, dans le Pas-de-Calais, a vu naître Mattéo ?",
+          answers: ["boulogne-sur-mer", "boulogne sur mer", "boulogne"]
+        },
+        {
+          q: "Quelle est la monnaie officielle de la Bulgarie ?",
+          answers: ["euro", "euros", "lev", "leva"]
+        },
+        {
+          q: "Quel est le prénom du personnage incarné par Kristen Stewart dans la saga Twilight au cinéma, adaptation des livres de Stephenie Meyer ?",
+          answers: ["bella", "isabella"]
+        },
+        {
+          q: "Quel langage de programmation créé en 1991 porte le même nom qu'un serpent ?",
+          answers: ["python"]
+        },
+        {
+          q: "Au rugby à XV, combien de points rapporte une pénalité réussie entre les poteaux ?",
+          answers: ["3", "trois", "3 points", "trois points"]
+        },
+        {
+          q: "Quel nom porte le druide du village gaulois dans la bande dessinée Astérix ?",
+          answers: ["panoramix"]
+        },
+        {
+          q: "Quelle est la boisson chaude préférée de Mattéo pour démarrer ou accompagner ses journées ?",
+          answers: ["cafe", "café"]
+        },
+        {
+          q: "Selon le jury le plus objectif et impartial de l'univers, Louise est-elle la personne la plus belle au monde ?",
+          answers: ["oui", "evidemment", "évidemment", "bien sur", "bien sûr"]
+        }
       ],
       expert: [
-        { q: "Quelle est la ville de naissance de Mattéo dans le Nord de la France ?", answers: ["boulogne-sur-mer", "boulogne sur mer", "boulogne"], hint: "Côte d'Opale" },
-        { q: "En quelle année est né Mattéo ?", answers: ["2003"], hint: "Début des années 2000" },
-        { q: "Quel est le nom de la famille de logiciels de simulation multi-physiques (éléments finis) ?", answers: ["comsol"], hint: "Commence par COM" },
-        { q: "Quel langage ou environnement de calcul scientifique est très utilisé en ingénierie (avec Simulink) ?", answers: ["matlab"], hint: "6 lettres" },
-        { q: "Quel composant électronique de puissance ou de logique est fabriqué en salle blanche sur silicium ?", answers: ["transistor", "pmos", "mosfet"], hint: "Base de la microélectronique" },
-        { q: "Dans un quiz type Table des Savoirs, combien rapporte un bonus sur une mauvaise réponse ?", answers: ["-30", "moins 30"], hint: "Négatif" },
-        { q: "Combien rapporte un bonus validé sur une bonne réponse dans vos règles ?", answers: ["+30", "30", "plus 30"], hint: "Positif" },
-        { q: "Quel est le nom de la capitale bulgare où se trouve l'université technique ?", answers: ["sofia"], hint: "Déjà croisée en mode Abordable" },
-        { q: "Quel est le numéro de ce jour dans le calendrier de l'Avent ?", answers: ["13", "treize"], hint: "Entre 12 et 14" },
-        { q: "Quel est le nom de famille de Mattéo ?", answers: ["duquesnoy"], hint: "9 lettres" }
+        {
+          q: "Dans quel pays d'Afrique du Nord est né Jean-Luc Mélenchon, à Tanger en 1951 ?",
+          answers: ["maroc"]
+        },
+        {
+          q: "Avec « biérologue », quel autre terme spécialisé désigne un connaisseur ou expert en bière ?",
+          answers: ["zythologue"]
+        },
+        {
+          q: "Dans quelle ville portuaire du nord de la France Napoléon Bonaparte a-t-il installé son grand camp pour préparer l'invasion de l'Angleterre ?",
+          answers: ["boulogne-sur-mer", "boulogne sur mer", "boulogne"]
+        },
+        {
+          q: "Quel est l'artiste le plus écouté par Mattéo en 2026 sur Spotify ? (Indice : il est déjà passé par les scènes du Rock'n)",
+          answers: ["green montana", "montana"]
+        },
+        {
+          q: "Parmi Ava, Abbie et Athéna, quel prénom correspond à la personne née en premier ?",
+          answers: ["athena", "athéna"]
+        },
+        {
+          q: "On dit que les grands esprits se rencontrent entre la Côte d'Opale et les nuits d'étude, que les lignes de code s'alignent comme des étoiles et que les fous rires valent plus que tout l'or du monde : est-ce que tu aimes Mattéo ?",
+          answers: ["oui", "bien sur", "bien sûr", "evidemment", "évidemment"]
+        },
+        {
+          q: "Quel célèbre roi des Francs a fracassé le crâne d'un de ses soldats à la hache lors de la revue des troupes, un an après l'épisode du vase de Soissons ?",
+          answers: ["clovis", "clovis ier", "clovis 1er"]
+        },
+        {
+          q: "Quel est le titre de l'ouvrage programmatique de La France insoumise pour l'échéance présidentielle de 2027 ?",
+          answers: ["l'avenir en commun", "avenir en commun"]
+        },
+        {
+          q: "En physique et en cristallographie, quel nom porte le réseau réciproque d'un cristal dont la transformée de Fourier correspond aux directions de diffraction des rayons X ?",
+          answers: ["reseau reciproque", "réseau réciproque", "brillouin", "zone de brillouin"]
+        },
+        {
+          q: "En mathématiques, quel mathématicien français du XVIIe siècle a donné son nom au théorème selon lequel tout nombre premier impair s'écrit d'une unique manière comme la somme de deux carrés ?",
+          answers: ["fermat", "pierre de fermat"]
+        }
       ]
     };
 
