@@ -208,11 +208,18 @@
 
     .mode-buttons {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      gap: 18px;
+      gap: 22px;
       flex-wrap: wrap;
       margin-top: 8px;
+    }
+
+    .mode-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
     }
 
     .btn-mode {
@@ -247,6 +254,29 @@
       color: #ffffff;
       box-shadow: 0 6px 0 #9f1239, 0 12px 24px rgba(244, 63, 94, 0.25);
     }
+
+    .mode-status-text {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-height: 1.1em;
+    }
+
+    .home-tiles-bar {
+      display: flex;
+      gap: 4px;
+      min-height: 10px;
+    }
+
+    .home-tile {
+      width: 14px;
+      height: 10px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .home-tile.ok { background: var(--green); }
+    .home-tile.ko { background: var(--red); }
 
     .mode-note {
       font-size: 0.82rem;
@@ -627,6 +657,48 @@
     }
 
     /* ===== RESULTS & REVEAL ===== */
+    .results-mode-switcher {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .switch-tab {
+      background: rgba(13, 27, 33, 0.92);
+      border: 1.5px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 18px;
+      color: var(--text-main);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      min-width: 185px;
+      transition: all 0.15s ease;
+    }
+
+    .switch-tab:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .switch-tab.active {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.14);
+    }
+
+    .switch-tab .tab-title {
+      display: block;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .switch-tab .tab-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
     .reveal-banner {
       background: rgba(34, 211, 238, 0.12);
       border: 1px solid rgba(34, 211, 238, 0.35);
@@ -797,12 +869,21 @@
         </div>
 
         <div class="mode-buttons">
-          <button class="btn-mode btn-abordable" onclick="startQuiz('abordable')">
-            Jouer en Abordable
-          </button>
-          <button class="btn-mode btn-expert" onclick="startQuiz('expert')">
-            Jouer en Expert
-          </button>
+          <div class="mode-col">
+            <button class="btn-mode btn-abordable" onclick="startQuiz('abordable')">
+              Jouer en Abordable
+            </button>
+            <div id="home-status-abordable" class="mode-status-text">Non joué</div>
+            <div id="home-tiles-abordable" class="home-tiles-bar"></div>
+          </div>
+
+          <div class="mode-col">
+            <button class="btn-mode btn-expert" onclick="startQuiz('expert')">
+              Jouer en Expert
+            </button>
+            <div id="home-status-expert" class="mode-status-text">Non joué • Débloqué</div>
+            <div id="home-tiles-expert" class="home-tiles-bar"></div>
+          </div>
         </div>
 
         <p class="mode-note">
@@ -845,7 +926,7 @@
         </div>
 
         <p class="quiz-footnote">
-          Une fois la réponse validée ou la question passée, tu passes à la suivante. Les majuscules ne sont pas prises en compte.
+          Une fois la réponse validée ou la question passée, tu passes à la suivante. Les majuscules et petites fautes de frappe sont tolérées.
         </p>
       </div>
     </section>
@@ -886,6 +967,17 @@
 
     <!-- ===== SCREEN 4 : RÉSULTATS RÉVÉLÉS UN PAR UN ===== -->
     <section class="screen" id="screen-results">
+      <div class="results-mode-switcher" id="results-mode-switcher">
+        <button type="button" class="switch-tab" id="tab-res-abordable" onclick="switchResultsMode('abordable')">
+          <span class="tab-title">Abordable</span>
+          <span class="tab-sub" id="tab-sub-abordable">Pas encore joué • Jouer &rsaquo;</span>
+        </button>
+        <button type="button" class="switch-tab" id="tab-res-expert" onclick="switchResultsMode('expert')">
+          <span class="tab-title">Expert</span>
+          <span class="tab-sub" id="tab-sub-expert">Pas encore joué • Jouer &rsaquo;</span>
+        </button>
+      </div>
+
       <div class="reveal-banner" id="reveal-banner">
         <span id="reveal-status">Révélation des scores en cours...</span>
         <button class="btn-secondary" id="btn-skip-reveal" onclick="revealAllNow()">Tout afficher</button>
@@ -918,7 +1010,7 @@
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 10px;">
-            <button class="btn-lock" onclick="goHome()">Rejouer / Changer de mode</button>
+            <button class="btn-lock" onclick="goHome()">Retour à l'accueil</button>
           </div>
         </aside>
       </div>
@@ -927,9 +1019,6 @@
   </main>
 
   <script>
-    // =========================================================================
-    // PERSONNALISE TES QUESTIONS ICI (10 questions par mode : abordable & expert)
-    // =========================================================================
     const QUESTIONS = {
       abordable: [
         {
@@ -1016,7 +1105,7 @@
         }
       ]
     };
-    
+
     const BASE_POINTS = 100;
     const BONUS_DELTA = 30;
     const MAX_BONUSES = 3;
@@ -1030,10 +1119,10 @@
     let timeLeft = QUESTION_SECONDS;
     let revealTimers = [];
     let completedModes = {
-      abordable: null, // contiendra { score, correctCount, totalQ, breakdown }
+      abordable: null,
       expert: null
     };
-    
+
     function normalize(str) {
       return (str || "")
         .toString()
@@ -1054,6 +1143,7 @@
       clearRevealTimers();
       document.getElementById("nav-quiz").classList.add("active");
       document.getElementById("nav-rules").classList.remove("active");
+      refreshHomeStatus();
       showScreen("screen-home");
     }
 
@@ -1154,7 +1244,7 @@
       }
     });
 
-    // ===== BONUS SCREEN =====
+    // ===== TOLÉRANCE AUX FAUTES DE FRAPPE (LEVENSHTEIN) =====
     function levenshtein(a, b) {
       const m = a.length;
       const n = b.length;
@@ -1167,9 +1257,9 @@
         for (let j = 1; j <= n; j++) {
           const cost = a[i - 1] === b[j - 1] ? 0 : 1;
           dp[i][j] = Math.min(
-            dp[i - 1][j] + 1,      // suppression
-            dp[i][j - 1] + 1,      // insertion
-            dp[i - 1][j - 1] + cost // substitution
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
           );
         }
       }
@@ -1177,7 +1267,6 @@
     }
 
     function maxAllowedTypos(expected) {
-      // Pour les réponses purement numériques (ex: "13", "2003"), on exige la valeur exacte
       if (/^\d+$/.test(expected)) return 0;
       const len = expected.length;
       if (len <= 3) return 0;
@@ -1201,6 +1290,7 @@
       });
     }
 
+    // ===== BONUS SCREEN =====
     function openBonusScreen() {
       const modeLabel = currentMode === "abordable" ? "ABORDABLE" : "EXPERT";
       document.getElementById("bonus-kicker").textContent = `QUIZ DU JOUR 13 • ${modeLabel}`;
@@ -1292,24 +1382,13 @@
       });
     }
 
-    function lockAndReveal() {
-      clearRevealTimers();
-      const breakdown = computeQuestionBreakdown();
-      const modeLabel = currentMode === "abordable" ? "ABORDABLE" : "EXPERT";
-
-      document.getElementById("res-kicker").textContent = `QUIZ DU JOUR 13 • ${modeLabel}`;
-      document.getElementById("res-mode-kicker").textContent = `SCORE • ${modeLabel}`;
-      document.getElementById("reveal-banner").style.display = "flex";
-      document.getElementById("btn-skip-reveal").style.display = "inline-block";
-      document.getElementById("reveal-status").textContent =
-        "Verrouillé ! Révélation des réponses et du score une par une...";
-
+    function buildResultsRows(breakdown, hideInitially) {
       const resultsList = document.getElementById("results-list");
       resultsList.innerHTML = "";
 
       breakdown.forEach((item) => {
         const row = document.createElement("div");
-        row.className = "answer-row hidden-reveal";
+        row.className = "answer-row" + (hideInitially ? " hidden-reveal" : " revealed-anim");
         row.id = `res-row-${item.idx}`;
 
         const iconClass = item.ok ? "ok" : "ko";
@@ -1332,12 +1411,29 @@
         `;
         resultsList.appendChild(row);
       });
+    }
+
+    function lockAndReveal() {
+      clearRevealTimers();
+      const breakdown = computeQuestionBreakdown();
+      saveCompletedMode(breakdown);
+
+      const modeLabel = currentMode === "abordable" ? "ABORDABLE" : "EXPERT";
+      document.getElementById("res-kicker").textContent = `QUIZ DU JOUR 13 • ${modeLabel}`;
+      document.getElementById("res-mode-kicker").textContent = `SCORE • ${modeLabel}`;
+      document.getElementById("reveal-banner").style.display = "flex";
+      document.getElementById("btn-skip-reveal").style.display = "inline-block";
+      document.getElementById("reveal-status").textContent =
+        "Verrouillé ! Révélation des réponses et du score une par une...";
+
+      buildResultsRows(breakdown, true);
 
       document.getElementById("final-score").innerHTML = `0 <span>pts</span>`;
       document.getElementById("stat-correct").textContent = `0/${breakdown.length}`;
       document.getElementById("stat-bonus").textContent = `0/${MAX_BONUSES}`;
       document.getElementById("stat-accuracy").textContent = `0%`;
 
+      updateResultsSwitcherTabs();
       showScreen("screen-results");
 
       let runningScore = 0;
@@ -1369,21 +1465,28 @@
 
     function revealAllNow() {
       clearRevealTimers();
-      const breakdown = computeQuestionBreakdown();
+      const saved = completedModes[currentMode];
+      const breakdown = saved ? saved.breakdown : computeQuestionBreakdown();
+      if (!saved) saveCompletedMode(breakdown);
+
+      const modeLabel = currentMode === "abordable" ? "ABORDABLE" : "EXPERT";
+      document.getElementById("res-kicker").textContent = `QUIZ DU JOUR 13 • ${modeLabel}`;
+      document.getElementById("res-mode-kicker").textContent = `SCORE • ${modeLabel}`;
+
+      buildResultsRows(breakdown, false);
+
       let totalScore = 0;
       let totalCorrect = 0;
+      let totalBonus = 0;
 
       breakdown.forEach((item) => {
-        const rowEl = document.getElementById(`res-row-${item.idx}`);
-        if (rowEl) {
-          rowEl.classList.remove("hidden-reveal");
-          rowEl.classList.add("revealed-anim");
-        }
         totalScore += item.pts;
         if (item.ok) totalCorrect++;
+        if (item.hasBonus) totalBonus++;
       });
 
-      updateScoreSummary(totalScore, totalCorrect, breakdown.length, bonusIndices.size);
+      updateScoreSummary(totalScore, totalCorrect, breakdown.length, totalBonus);
+      updateResultsSwitcherTabs();
       document.getElementById("reveal-status").textContent = "Tous les résultats sont révélés !";
       document.getElementById("btn-skip-reveal").style.display = "none";
     }
@@ -1394,6 +1497,68 @@
       document.getElementById("stat-bonus").textContent = `${bonusCount}/${MAX_BONUSES}`;
       const pct = totalQ > 0 ? Math.round((correctCount / totalQ) * 100) : 0;
       document.getElementById("stat-accuracy").textContent = `${pct}%`;
+    }
+
+    // ===== SAUVEGARDE & SWITCH ENTRE ABORDABLE / EXPERT =====
+    function saveCompletedMode(breakdown) {
+      const score = breakdown.reduce((acc, item) => acc + item.pts, 0);
+      const correctCount = breakdown.filter(item => item.ok).length;
+      completedModes[currentMode] = {
+        score,
+        correctCount,
+        totalQ: breakdown.length,
+        breakdown
+      };
+      refreshHomeStatus();
+    }
+
+    function refreshHomeStatus() {
+      ["abordable", "expert"].forEach((mode) => {
+        const data = completedModes[mode];
+        const statusEl = document.getElementById(`home-status-${mode}`);
+        const tilesEl = document.getElementById(`home-tiles-${mode}`);
+        if (!statusEl || !tilesEl) return;
+
+        if (data) {
+          statusEl.textContent = `Joué • ${data.score} pts (${data.correctCount}/${data.totalQ})`;
+          tilesEl.innerHTML = data.breakdown
+            .map(item => `<span class="home-tile ${item.ok ? "ok" : "ko"}"></span>`)
+            .join("");
+        } else {
+          statusEl.textContent = mode === "abordable" ? "Non joué" : "Non joué • Débloqué";
+          tilesEl.innerHTML = "";
+        }
+      });
+      updateResultsSwitcherTabs();
+    }
+
+    function updateResultsSwitcherTabs() {
+      const ab = completedModes.abordable;
+      const ex = completedModes.expert;
+
+      const tabAb = document.getElementById("tab-res-abordable");
+      const tabEx = document.getElementById("tab-res-expert");
+      if (!tabAb || !tabEx) return;
+
+      tabAb.classList.toggle("active", currentMode === "abordable");
+      tabEx.classList.toggle("active", currentMode === "expert");
+
+      document.getElementById("tab-sub-abordable").textContent = ab
+        ? `Joué • ${ab.score} pts`
+        : "Pas encore joué • Jouer ›";
+
+      document.getElementById("tab-sub-expert").textContent = ex
+        ? `Joué • ${ex.score} pts`
+        : "Pas encore joué • Jouer ›";
+    }
+
+    function switchResultsMode(targetMode) {
+      if (completedModes[targetMode]) {
+        currentMode = targetMode;
+        revealAllNow();
+      } else {
+        startQuiz(targetMode);
+      }
     }
 
     function escapeHtml(str) {
