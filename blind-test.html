@@ -824,7 +824,7 @@
       if (!val) return;
 
       const track = TRACKS[currentIndex];
-      if (isMatch(val, track.accept)) {
+      if (isMatch(val, track.accept, track)) {
         clearInterval(timerInterval);
         const earned = computeCurrentPoints();
         finishRound(true, earned);
