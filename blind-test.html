@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blind Test — Jour 16</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #09101a;
+      --bg-grad: radial-gradient(circle at 50% 20%, #16263d 0%, #09101a 75%);
+      --card-bg: rgba(16, 26, 42, 0.92);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --green: #22c55e;
+      --red: #f43f5e;
+      --gold: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: rgba(7, 12, 21, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .score-pill {
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ===== ACCUEIL ===== */
+    .home-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      line-height: 1.05;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      max-width: 520px;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+      margin: 8px 0;
+    }
+
+    @media (max-width: 600px) {
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rule-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+    }
+
+    .rule-item strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+      color: #ffffff;
+    }
+
+    .rule-item span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .btn-start {
+      margin-top: 6px;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 34px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #06101b;
+      background: linear-gradient(135deg, var(--accent) 0%, #818cf8 100%);
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.3);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-start:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    /* ===== JEU ===== */
+    .game-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .track-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .timer-pill {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    .timer-pill.urgent {
+      color: var(--red);
+    }
+
+    .potential-bar-wrap {
+      margin-bottom: 22px;
+    }
+
+    .potential-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .potential-meta strong {
+      color: var(--gold);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--green), var(--gold), var(--accent));
+      transition: width 0.25s linear;
+    }
+
+    .player-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+
+    .vinyl {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #1e293b 0 18px, #f8fafc 18px 20px, #0f172a 20px 36px, #1e293b 36px 37px, #0f172a 37px 54px, #1e293b 54px 55px, #020617 55px 100%);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .vinyl.spinning {
+      animation: spinDisc 3.2s linear infinite;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-play {
+      background: var(--accent);
+      color: #06101b;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .audio-error {
+      font-size: 0.8rem;
+      color: #fda4af;
+      text-align: center;
+      display: none;
+    }
+
+    .guess-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .guess-input {
+      flex: 1;
+      min-width: 210px;
+      background: #f8fafc;
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .btn-submit {
+      background: var(--green);
+      color: #052e16;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 22px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .feedback-line {
+      margin-top: 10px;
+      min-height: 1.3em;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fca5a5;
+    }
+
+    /* ===== RÉVÉLATION COVER ===== */
+    .reveal-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .cover-frame {
+      width: 220px;
+      height: 220px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      background: #111827;
+      display: grid;
+      place-items: center;
+    }
+
+    .cover-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .verdict-badge {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .verdict-badge.win {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .verdict-badge.miss {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fb7185;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    .song-title-big {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.85rem;
+      line-height: 1.15;
+    }
+
+    .song-artist-sub {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .points-earned {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+    }
+
+    /* ===== RÉCAP FINAL ===== */
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 18px 0 22px;
+      text-align: left;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .summary-row strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .summary-row span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .summary-pts {
+      font-weight: 800;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">🎧 BLIND TEST <span>• JOUR 16</span></div>
+    <div class="score-pill" id="top-score">0 pts</div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ACCUEIL -->
+    <section class="screen active" id="screen-home">
+      <div class="card home-box">
+        <div class="kicker">Calendrier de l'Avent • Jour 16</div>
+        <h1>Le Blind Test Musical</h1>
+        <p class="lead">
+          10 extraits à reconnaître ! Plus tu trouves vite, plus tu marques de points. À chaque fin de manche, la pochette s'affiche.
+        </p>
+
+        <div class="rules-grid">
+          <div class="rule-item">
+            <strong>⚡ Vitesse = Points</strong>
+            <span>Jusqu'à 1000 pts au départ, min. 250 pts à 30s.</span>
+          </div>
+          <div class="rule-item">
+            <strong>✍️ Titre ou Artiste</strong>
+            <span>Trouve le titre ou l'artiste (fautes tolérées).</span>
+          </div>
+          <div class="rule-item">
+            <strong>💿 Cover révélée</strong>
+            <span>La pochette apparaît à chaque fin de son.</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-start" onclick="startGame()">Lancer le Blind Test</button>
+      </div>
+    </section>
+
+    <!-- MANCHE EN COURS -->
+    <section class="screen" id="screen-play">
+      <div class="card">
+        <div class="game-head">
+          <div class="track-label" id="track-counter">Musique 1 / 10</div>
+          <div class="timer-pill" id="timer-display">30s</div>
+        </div>
+
+        <div class="potential-bar-wrap">
+          <div class="potential-meta">
+            <span>Points potentiels actuels</span>
+            <strong id="potential-pts">1000 pts</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="potential-bar"></div>
+          </div>
+        </div>
+
+        <div class="player-stage">
+          <div class="vinyl" id="vinyl-disc"></div>
+          <div class="audio-controls">
+            <button type="button" class="btn-play" id="btn-play" onclick="togglePlay()">▶ Lecture / Pause</button>
+            <button type="button" class="btn-ghost" onclick="giveUpRound()">Passer / Voir la cover</button>
+          </div>
+          <div class="audio-error" id="audio-error">
+            Impossible de lire le fichier audio pour l'instant (vérifie le chemin du MP3 sur GitHub).
+          </div>
+        </div>
+
+        <form class="guess-form" onsubmit="handleGuess(event)">
+          <input
+            type="text"
+            class="guess-input"
+            id="guess-input"
+            placeholder="Écris le titre ou l'artiste..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-submit">Valider</button>
+        </form>
+        <div class="feedback-line" id="feedback-line"></div>
+      </div>
+    </section>
+
+    <!-- RÉVÉLATION DE LA COVER -->
+    <section class="screen" id="screen-reveal">
+      <div class="card reveal-box">
+        <div class="verdict-badge" id="verdict-badge">Trouvé !</div>
+
+        <div class="cover-frame" id="cover-frame">
+          <!-- Cover injectée ici -->
+        </div>
+
+        <div>
+          <div class="song-title-big" id="reveal-title">Titre</div>
+          <div class="song-artist-sub" id="reveal-artist">Artiste</div>
+        </div>
+
+        <div class="points-earned" id="reveal-points">+0 pts</div>
+
+        <button type="button" class="btn-start" id="btn-next" onclick="nextRound()">
+          Musique suivante &rsaquo;
+        </button>
+      </div>
+    </section>
+
+    <!-- RÉCAPITULATIF FINAL -->
+    <section class="screen" id="screen-end">
+      <div class="card home-box">
+        <div class="kicker">Terminé !</div>
+        <h1>Score Final : <span id="final-score" style="color: var(--gold);">0 pts</span></h1>
+        <p class="lead" id="final-sub">Bien joué !</p>
+
+        <div class="summary-list" id="summary-list"></div>
+
+        <button type="button" class="btn-start" onclick="startGame()">Rejouer</button>
+      </div>
+    </section>
+
+  </main>
+
+  <audio id="audio-player" preload="auto"></audio>
+
+  <script>
+    // Configure tes 10 musiques ici (audio: "1.mp3" .. "10.mp3", cover: optionnel si tu mets tes propres images)
+    const TRACKS = [
+      {
+        audio: "1.mp3",
+        title: "Miss Kitoko",
+        artist: "Theodora",
+        accept: ["miss kitoko", "theodora"],
+        cover: ""
+      },
+      {
+        audio: "2.mp3",
+        title: "Dracula",
+        artist: "Tame Impala",
+        accept: ["dracula", "tame impala"],
+        cover: ""
+      },
+      {
+        audio: "3.mp3",
+        title: "Heureux",
+        artist: "Heroe",
+        accept: ["heureux", "heroe"],
+        cover: ""
+      },
+      {
+        audio: "4.mp3",
+        title: "Si seul",
+        artist: "Orelsan",
+        accept: ["si seul", "orelsan"],
+        cover: ""
+      },
+      {
+        audio: "5.mp3",
+        title: "Counting Stars",
+        artist: "OneRepublic",
+        accept: ["counting stars", "onerepublic", "one republic"],
+        cover: ""
+      },
+      {
+        audio: "6.mp3",
+        title: "Comme ça",
+        artist: "Adèle Castillon & Sopico",
+        accept: ["comme ca", "comme ça", "adele castillon", "adèle castillon", "sopico"],
+        cover: ""
+      },
+      {
+        audio: "7.mp3",
+        title: "Tik Tok",
+        artist: "Kesha",
+        accept: ["tik tok", "tiktok", "kesha", "ke$ha"],
+        cover: ""
+      },
+      {
+        audio: "8.mp3",
+        title: "Ciel",
+        artist: "Gims",
+        accept: ["ciel", "gims", "maitre gims", "maître gims"],
+        cover: ""
+      },
+      {
+        audio: "9.mp3",
+        title: "Something Just Like This",
+        artist: "Coldplay & The Chainsmokers",
+        accept: ["something just like this", "coldplay", "the chainsmokers", "chainsmokers"],
+        cover: ""
+      },
+      {
+        audio: "10.mp3",
+        title: "Self Aware",
+        artist: "Temper City",
+        accept: ["self aware", "temper city"],
+        cover: ""
+      }
+    ];
+
+    const ROUND_SECONDS = 30;
+    const MAX_POINTS = 1000;
+    const MIN_POINTS = 250;
+
+    let currentIndex = 0;
+    let totalScore = 0;
+    let timeLeft = ROUND_SECONDS;
+    let timerInterval = null;
+    let history = [];
+
+    const audioEl = document.getElementById("audio-player");
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s$]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function levenshtein(a, b) {
+      const dp = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+      for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+      for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[a.length][b.length];
+    }
+
+    function isMatch(rawGuess, acceptedList) {
+      const guess = normalizeText(rawGuess);
+      if (!guess) return false;
+
+      return acceptedList.some(targetRaw => {
+        const target = normalizeText(targetRaw);
+        if (!target) return false;
+        if (guess === target || (guess.length >= 4 && target.includes(guess))) {
+          return true;
+        }
+        const tol = target.length <= 4 ? 0 : target.length <= 8 ? 1 : 2;
+        return tol > 0 && levenshtein(guess, target) <= tol;
+      });
+    }
+
+    function computeCurrentPoints() {
+      const ratio = Math.max(0, timeLeft / ROUND_SECONDS);
+      return Math.round(MIN_POINTS + (MAX_POINTS - MIN_POINTS) * ratio);
+    }
+
+    function startGame() {
+      currentIndex = 0;
+      totalScore = 0;
+      history = [];
+      updateTopScore();
+      loadRound();
+    }
+
+    function updateTopScore() {
+      document.getElementById("top-score").textContent = `${totalScore} pts`;
+    }
+
+    function loadRound() {
+      clearInterval(timerInterval);
+      const track = TRACKS[currentIndex];
+      timeLeft = ROUND_SECONDS;
+
+      document.getElementById("track-counter").textContent = `Musique ${currentIndex + 1} / ${TRACKS.length}`;
+      document.getElementById("timer-display").textContent = `${timeLeft}s`;
+      document.getElementById("timer-display").classList.remove("urgent");
+      document.getElementById("potential-pts").textContent = `${computeCurrentPoints()} pts`;
+      document.getElementById("potential-bar").style.width = "100%";
+      document.getElementById("feedback-line").textContent = "";
+      document.getElementById("audio-error").style.display = "none";
+
+      const input = document.getElementById("guess-input");
+      input.value = "";
+      input.focus();
+
+      audioEl.src = track.audio;
+      audioEl.play().catch(() => {});
+
+      showScreen("screen-play");
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const safeTime = Math.max(0, timeLeft);
+        document.getElementById("timer-display").textContent = `${safeTime}s`;
+        if (safeTime <= 5) {
+          document.getElementById("timer-display").classList.add("urgent");
+        }
+        const pts = computeCurrentPoints();
+        document.getElementById("potential-pts").textContent = `${pts} pts`;
+        document.getElementById("potential-bar").style.width = `${(safeTime / ROUND_SECONDS) * 100}%`;
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          finishRound(false, 0);
+        }
+      }, 1000);
+    }
+
+    audioEl.addEventListener("play", () => {
+      document.getElementById("vinyl-disc").classList.add("spinning");
+    });
+
+    audioEl.addEventListener("pause", () => {
+      document.getElementById("vinyl-disc").classList.remove("spinning");
+    });
+
+    audioEl.addEventListener("error", () => {
+      document.getElementById("vinyl-disc").classList.remove("spinning");
+      if (currentIndex < TRACKS.length) {
+        document.getElementById("audio-error").style.display = "block";
+      }
+    });
+
+    function togglePlay() {
+      if (audioEl.paused) {
+        audioEl.play().catch(() => {});
+      } else {
+        audioEl.pause();
+      }
+    }
+
+    function handleGuess(e) {
+      e.preventDefault();
+      const input = document.getElementById("guess-input");
+      const val = input.value.trim();
+      if (!val) return;
+
+      const track = TRACKS[currentIndex];
+      if (isMatch(val, track.accept)) {
+        clearInterval(timerInterval);
+        const earned = computeCurrentPoints();
+        finishRound(true, earned);
+      } else {
+        document.getElementById("feedback-line").textContent = "Pas tout à fait, réessaie !";
+        input.select();
+      }
+    }
+
+    function giveUpRound() {
+      clearInterval(timerInterval);
+      finishRound(false, 0);
+    }
+
+    function fallbackCoverSvg(title, artist, index) {
+      const palettes = [
+        ["#38bdf8", "#1e1b4b"],
+        ["#f43f5e", "#2e1065"],
+        ["#22c55e", "#064e3b"],
+        ["#f59e0b", "#451a03"],
+        ["#a855f7", "#1e293b"]
+      ];
+      const [c1, c2] = palettes[index % palettes.length];
+      const safeT = escapeAttr(`${title} — ${artist}`);
+      return `
+        <svg viewBox="0 0 220 220" width="220" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${safeT}">
+          <defs>
+            <linearGradient id="g${index}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="220" height="220" fill="url(#g${index})"/>
+          <circle cx="110" cy="110" r="64" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+          <circle cx="110" cy="110" r="40" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+          <circle cx="110" cy="110" r="14" fill="rgba(255,255,255,0.85)"/>
+          <text x="110" y="196" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">PISTE ${index + 1}</text>
+        </svg>
+      `;
+    }
+
+    async function fetchItunesCover(title, artist) {
+      try {
+        const term = encodeURIComponent(`${title} ${artist}`);
+        const res = await fetch(`https://itunes.apple.com/search?term=${term}&media=music&limit=1`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data.results && data.results[0] && data.results[0].artworkUrl100) {
+          return data.results[0].artworkUrl100.replace("100x100bb", "400x400bb");
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function finishRound(found, earned) {
+      audioEl.pause();
+      const track = TRACKS[currentIndex];
+      if (found) {
+        totalScore += earned;
+        updateTopScore();
+      }
+
+      history.push({
+        title: track.title,
+        artist: track.artist,
+        found,
+        earned
+      });
+
+      const badge = document.getElementById("verdict-badge");
+      badge.textContent = found ? "Bien trouvé !" : "Raté / Temps écoulé";
+      badge.className = "verdict-badge " + (found ? "win" : "miss");
+
+      document.getElementById("reveal-title").textContent = track.title;
+      document.getElementById("reveal-artist").textContent = track.artist;
+      document.getElementById("reveal-points").textContent = found ? `+${earned} pts` : "0 pt";
+
+      const frame = document.getElementById("cover-frame");
+      frame.innerHTML = fallbackCoverSvg(track.title, track.artist, currentIndex);
+
+      const nextBtn = document.getElementById("btn-next");
+      nextBtn.textContent = currentIndex < TRACKS.length - 1
+        ? "Musique suivante ›"
+        : "Voir mon score final ›";
+
+      showScreen("screen-reveal");
+
+      const coverUrl = track.cover || await fetchItunesCover(track.title, track.artist);
+      if (coverUrl) {
+        const img = new Image();
+        img.src = coverUrl;
+        img.alt = `Pochette de ${track.title}`;
+        img.onload = () => {
+          frame.innerHTML = "";
+          frame.appendChild(img);
+        };
+      }
+    }
+
+    function nextRound() {
+      currentIndex++;
+      if (currentIndex < TRACKS.length) {
+        loadRound();
+      } else {
+        showFinalSummary();
+      }
+    }
+
+    function showFinalSummary() {
+      const foundCount = history.filter(h => h.found).length;
+      document.getElementById("final-score").textContent = `${totalScore} pts`;
+      document.getElementById("final-sub").textContent =
+        `${foundCount} / ${TRACKS.length} musiques trouvées sur le Jour 16.`;
+
+      const list = document.getElementById("summary-list");
+      list.innerHTML = history.map((item, idx) => `
+        <div class="summary-row">
+          <div>
+            <strong>${idx + 1}. ${escapeHtml(item.title)}</strong>
+            <span>${escapeHtml(item.artist)}</span>
+          </div>
+          <div class="summary-pts">${item.found ? "+" + item.earned + " pts" : "0 pt"}</div>
+        </div>
+      `).join("");
+
+      showScreen("screen-end");
+    }
+
+    function escapeAttr(str) {
+      return str.replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
