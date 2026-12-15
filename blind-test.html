@@ -689,18 +689,51 @@
       return dp[a.length][b.length];
     }
 
-    function isMatch(rawGuess, acceptedList) {
+   function isMatch(rawGuess, acceptedList, track = null) {
       const guess = normalizeText(rawGuess);
       if (!guess) return false;
 
-      return acceptedList.some(targetRaw => {
+      const guessWords = guess.split(" ").filter(w => w.length >= 2);
+
+      // 1. Correspondance directe ou tolérance aux fautes sur chaque entrée acceptée
+      const directMatch = acceptedList.some(targetRaw => {
         const target = normalizeText(targetRaw);
         if (!target) return false;
-        if (guess === target || (guess.length >= 4 && target.includes(guess))) {
+
+        if (
+          guess === target ||
+          (guess.length >= 4 && target.includes(guess)) ||
+          (target.length >= 4 && guess.includes(target))
+        ) {
           return true;
         }
+
         const tol = target.length <= 4 ? 0 : target.length <= 8 ? 1 : 2;
         return tol > 0 && levenshtein(guess, target) <= tol;
+      });
+
+      if (directMatch) return true;
+
+      // 2. Si l'utilisateur a écrit "Titre + Artiste" ensemble, vérifie si le titre ou l'artiste est présent
+      if (track) {
+        const normTitle = normalizeText(track.title);
+        const normArtist = normalizeText(track.artist);
+        if (
+          (normTitle.length >= 3 && guess.includes(normTitle)) ||
+          (normArtist.length >= 4 && guess.includes(normArtist))
+        ) {
+          return true;
+        }
+      }
+
+      // 3. Tolérance mot à mot si une phrase contient un mot-clé proche
+      return acceptedList.some(targetRaw => {
+        const target = normalizeText(targetRaw);
+        const targetWords = target.split(" ").filter(w => w.length >= 4);
+        return targetWords.some(tw => {
+          const tol = tw.length <= 6 ? 1 : 2;
+          return guessWords.some(gw => levenshtein(gw, tw) <= tol);
+        });
       });
     }
 
