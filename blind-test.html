@@ -575,79 +575,86 @@
   <audio id="audio-player" preload="auto"></audio>
 
   <script>
-    // Configure tes 10 musiques ici (audio: "1.mp3" .. "10.mp3", cover: optionnel si tu mets tes propres images)
     const TRACKS = [
       {
         audio: "1.mp3",
         title: "Miss Kitoko",
         artist: "Theodora",
         accept: ["miss kitoko", "theodora"],
-        cover: ""
+        startAt: 0,
+        cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9vPIpxqMqFZgpmq3DIWvkO1m0a8nXbz4begYBDPNwdw&s=10"
       },
       {
         audio: "2.mp3",
         title: "Dracula",
         artist: "Tame Impala",
         accept: ["dracula", "tame impala"],
-        cover: ""
+        startAt: 0,
+        cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpjgtoPUHSwJ27VstsAvxGlx6-0PzfO7vZ54ff-05Ifw&s=10"
       },
       {
         audio: "3.mp3",
         title: "Heureux",
         artist: "Heroe",
         accept: ["heureux", "heroe"],
-        cover: ""
+        startAt: 0,
+        cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa-U0VdxK-LrrP2k1Ng_99Eig_-2qwfVXHDcfEp94e6Q&s=10"
       },
       {
-       {
-  audio: "4.mp3",
-  title: "Si seul",
-  artist: "Orelsan",
-  accept: ["si seul", "orelsan"],
-  startAt: 14,
-  cover: ""
-},
+        audio: "4.mp3",
+        title: "Si seul",
+        artist: "Orelsan",
+        accept: ["si seul", "orelsan"],
+        startAt: 14,
+        cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_6pdAuOB9pvxddkaV6AwrLPzScxvIpkbs1t9MoAvukA&s=10"
+      },
       {
         audio: "5.mp3",
         title: "Counting Stars",
         artist: "OneRepublic",
         accept: ["counting stars", "onerepublic", "one republic"],
-        cover: ""
+        startAt: 0,
+        cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHO3SUCpG8-ygZWUo0RKnOAa30LCQqI5MHXJD7-oARrA&s=10"
       },
       {
         audio: "6.mp3",
         title: "Comme ça",
         artist: "Adèle Castillon & Sopico",
         accept: ["comme ca", "comme ça", "adele castillon", "adèle castillon", "sopico"],
-        cover: ""
+        startAt: 0,
+        cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSealJuuCxoC8MESsm0w04sxId66RxbGB2WKPZKx7MSmg&s=10"
       },
       {
         audio: "7.mp3",
         title: "Tik Tok",
         artist: "Kesha",
         accept: ["tik tok", "tiktok", "kesha", "ke$ha"],
-        cover: ""
+        startAt: 0,
+        cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIduNZgWV0OljLgNr-EFqMIL-PTJA1Y-GTMQ6z4Eh2Mw&s=10"
       },
       {
         audio: "8.mp3",
         title: "Ciel",
         artist: "Gims",
         accept: ["ciel", "gims", "maitre gims", "maître gims"],
-        cover: ""
+        startAt: 0,
+        cover: "https://lazwalla.com/wp-content/uploads/2025/09/photo-1737290224.jpg"
       },
       {
         audio: "9.mp3",
         title: "Something Just Like This",
         artist: "Coldplay & The Chainsmokers",
         accept: ["something just like this", "coldplay", "the chainsmokers", "chainsmokers"],
-        cover: ""
+        startAt: 0,
+        cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYzv54-8v18SA9mvzWN-0HYDvbAZzGlecm-k5mYCDqvw&s=10"
       },
       {
         audio: "10.mp3",
         title: "Self Aware",
         artist: "Temper City",
         accept: ["self aware", "temper city"],
-        cover: ""
+        startAt: 0,
+        cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-4FOUYuicGpZSd7uexWUreNZkkhuteZmhI3ofYlTiqg&s=10"
       }
     ];
 
@@ -691,13 +698,12 @@
       return dp[a.length][b.length];
     }
 
-   function isMatch(rawGuess, acceptedList, track = null) {
+    function isMatch(rawGuess, acceptedList, track = null) {
       const guess = normalizeText(rawGuess);
       if (!guess) return false;
 
       const guessWords = guess.split(" ").filter(w => w.length >= 2);
 
-      // 1. Correspondance directe ou tolérance aux fautes sur chaque entrée acceptée
       const directMatch = acceptedList.some(targetRaw => {
         const target = normalizeText(targetRaw);
         if (!target) return false;
@@ -716,7 +722,6 @@
 
       if (directMatch) return true;
 
-      // 2. Si l'utilisateur a écrit "Titre + Artiste" ensemble, vérifie si le titre ou l'artiste est présent
       if (track) {
         const normTitle = normalizeText(track.title);
         const normArtist = normalizeText(track.artist);
@@ -728,7 +733,6 @@
         }
       }
 
-      // 3. Tolérance mot à mot si une phrase contient un mot-clé proche
       return acceptedList.some(targetRaw => {
         const target = normalizeText(targetRaw);
         const targetWords = target.split(" ").filter(w => w.length >= 4);
@@ -756,6 +760,19 @@
       document.getElementById("top-score").textContent = `${totalScore} pts`;
     }
 
+    function applyTrackStartOffset(track) {
+      const startSec = track.startAt || 0;
+      if (startSec > 0) {
+        try {
+          if (!audioEl.duration || startSec < audioEl.duration) {
+            audioEl.currentTime = startSec;
+          }
+        } catch (_) {}
+      } else {
+        try { audioEl.currentTime = 0; } catch (_) {}
+      }
+    }
+
     function loadRound() {
       clearInterval(timerInterval);
       const track = TRACKS[currentIndex];
@@ -773,8 +790,16 @@
       input.value = "";
       input.focus();
 
+      audioEl.pause();
       audioEl.src = track.audio;
-      audioEl.play().catch(() => {});
+
+      const onReady = () => {
+        applyTrackStartOffset(track);
+        audioEl.play().catch(() => {});
+      };
+
+      audioEl.addEventListener("loadedmetadata", onReady, { once: true });
+      audioEl.load();
 
       showScreen("screen-play");
 
@@ -812,7 +837,11 @@
     });
 
     function togglePlay() {
+      const track = TRACKS[currentIndex];
       if (audioEl.paused) {
+        if (track && track.startAt > 0 && audioEl.currentTime < track.startAt) {
+          applyTrackStartOffset(track);
+        }
         audioEl.play().catch(() => {});
       } else {
         audioEl.pause();
