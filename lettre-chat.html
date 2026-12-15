@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Une lettre spéciale — Jour 19</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-desk: #241b18;
+      --bg-grad: radial-gradient(circle at 50% 20%, #3b2b25 0%, #1d1512 80%);
+      --paper-bg: #fcf8ef;
+      --paper-lines: rgba(164, 146, 122, 0.22);
+      --ink-color: #2b2320;
+      --ink-soft: #6e5d54;
+      --accent-red: #b91c1c;
+      --gold-tint: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-grad);
+      color: var(--ink-color);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 48px;
+    }
+
+    /* ===== BARRE SUPÉRIEURE & SÉLECTEUR DE LANGUE ===== */
+    .top-controls {
+      width: 100%;
+      max-width: 740px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .day-tag {
+      color: #f5ebe0;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .lang-toggle-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .lang-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fdfaf3;
+      color: #1f1917;
+      border: 2px solid #e6dcc8;
+      border-radius: 999px;
+      padding: 6px 16px 6px 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      transform: translateY(-2px);
+      border-color: #d4a373;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .lang-btn:active {
+      transform: translateY(0);
+    }
+
+    .tuxedo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #e9dfd1;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1.5px solid #cbbba4;
+    }
+
+    .lang-text-stack {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      line-height: 1.15;
+    }
+
+    .lang-current {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #1f1917;
+    }
+
+    .lang-hint {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #7c6a5e;
+    }
+
+    /* Petite bulle d'indice au chargement */
+    .tooltip-bubble {
+      position: absolute;
+      top: 48px;
+      right: 0;
+      background: #181311;
+      color: #fefae0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      animation: floatHint 2.2s ease-in-out infinite;
+      z-index: 20;
+    }
+
+    .tooltip-bubble::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      right: 22px;
+      width: 10px;
+      height: 10px;
+      background: #181311;
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      transform: rotate(45deg);
+    }
+
+    @keyframes floatHint {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3px); }
+    }
+
+    /* ===== FEUILLE DE PAPIER À LETTRES ===== */
+    .letter-sheet {
+      width: 100%;
+      max-width: 740px;
+      background-color: var(--paper-bg);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 37px,
+        var(--paper-lines) 38px
+      );
+      border-radius: 6px;
+      padding: 44px 48px 54px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        0 2px 0 #e6dcc8,
+        inset 0 0 40px rgba(214, 198, 172, 0.25);
+      position: relative;
+      border: 1px solid #e6dcc8;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .letter-sheet.switching {
+      opacity: 0.35;
+      transform: scale(0.992);
+    }
+
+    /* Ligne de marge verticale façon cahier / lettre */
+    .letter-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 34px;
+      width: 1.5px;
+      background: rgba(185, 28, 28, 0.18);
+    }
+
+    .letter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stamp-box {
+      border: 1.5px dashed #b09e88;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.5);
+      transform: rotate(2deg);
+    }
+
+    .letter-date {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      color: var(--ink-soft);
+    }
+
+    .letter-body {
+      font-family: 'Caveat', cursive;
+      font-size: 1.78rem;
+      font-weight: 600;
+      line-height: 38px;
+      color: var(--ink-color);
+    }
+
+    .letter-body p {
+      margin-bottom: 20px;
+    }
+
+    .letter-salutation {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .letter-signoff {
+      margin-top: 26px;
+      text-align: right;
+      padding-right: 14px;
+    }
+
+    .letter-signature {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #1f1917;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Petit cachet patte de chat en bas */
+    .paw-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(185, 28, 28, 0.1);
+      border: 1.5px solid rgba(185, 28, 28, 0.35);
+      color: var(--accent-red);
+      font-size: 1.15rem;
+      transform: rotate(-12deg);
+    }
+
+    @media (max-width: 600px) {
+      .letter-sheet {
+        padding: 32px 22px 42px 34px;
+      }
+      .letter-sheet::before {
+        left: 20px;
+      }
+      .letter-body {
+        font-size: 1.52rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRE SUPÉRIEURE -->
+  <div class="top-controls">
+    <div class="day-tag">Jour 19 • Courrier Spécial</div>
+
+    <div class="lang-toggle-wrap">
+      <button type="button" class="lang-btn" id="lang-btn" onclick="toggleLanguage()" title="Changer de langue">
+        <span class="tuxedo-badge" aria-hidden="true">
+          <!-- Icône Tuxedo Cat (Chat noir et blanc) -->
+          <svg width="26" height="26" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <!-- Oreilles noires -->
+            <polygon points="14,26 16,8 30,19" fill="#1c1917"/>
+            <polygon points="50,26 48,8 34,19" fill="#1c1917"/>
+            <!-- Intérieur oreilles rose pâle -->
+            <polygon points="17,23 18,12 27,19" fill="#fda4af"/>
+            <polygon points="47,23 46,12 37,19" fill="#fda4af"/>
+            <!-- Tête noire -->
+            <ellipse cx="32" cy="34" rx="20" ry="18" fill="#1c1917"/>
+            <!-- Masque blanc Tuxedo (museau + plastron) -->
+            <path d="M32 29 C28 34, 17 37, 17 44 C17 50, 24 53, 32 53 C40 53, 47 50, 47 44 C47 37, 36 34, 32 29 Z" fill="#ffffff"/>
+            <!-- Yeux verts/dorés -->
+            <ellipse cx="24" cy="30" rx="3.2" ry="3.6" fill="#facc15"/>
+            <ellipse cx="40" cy="30" rx="3.2" ry="3.6" fill="#facc15"/>
+            <circle cx="24" cy="30" r="1.7" fill="#1c1917"/>
+            <circle cx="40" cy="30" r="1.7" fill="#1c1917"/>
+            <!-- Reflets dans les yeux -->
+            <circle cx="23.2" cy="29" r="0.8" fill="#ffffff"/>
+            <circle cx="39.2" cy="29" r="0.8" fill="#ffffff"/>
+            <!-- Petit nez rose -->
+            <polygon points="30,37 34,37 32,39.5" fill="#fb7185"/>
+            <!-- Sourire de chat -->
+            <path d="M28 41 Q30 43.5 32 40.5 Q34 43.5 36 41" stroke="#1c1917" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <!-- Moustaches blanches -->
+            <line x1="8" y1="36" x2="19" y2="38" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="8" y1="41" x2="19" y2="41" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="56" y1="36" x2="45" y2="38" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="56" y1="41" x2="45" y2="41" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+
+        <span class="lang-text-stack">
+          <span class="lang-current" id="lang-label">Langue : Chat 🐱</span>
+          <span class="lang-hint" id="lang-sub">Cliquer pour traduire en français</span>
+        </span>
+      </button>
+
+      <div class="tooltip-bubble" id="lang-tooltip">
+        Traduire la lettre ici 🐾
+      </div>
+    </div>
+  </div>
+
+  <!-- FEUILLE DE LETTRE -->
+  <article class="letter-sheet" id="letter-sheet">
+    <div class="letter-header">
+      <div class="letter-date" id="letter-date">Sainte-Mère, le 19 décembre 2026</div>
+      <div class="stamp-box" id="letter-stamp">POSTE FÉLINE • PRIORITAIRE</div>
+    </div>
+
+    <div class="letter-body" id="letter-content">
+      <!-- Contenu injecté en JS (Chat par défaut) -->
+    </div>
+  </article>
+
+  <script>
+    const LETTER_DATA = {
+      cat: {
+        label: "Langue : Chat 🐱",
+        sub: "Cliquer pour traduire en français",
+        date: "Sainte-Mère, miaou 19 décembre 2026",
+        stamp: "POSTE FÉLINE • PRRRR",
+        salutation: "Miaouu Maman,",
+        paragraphs: [
+          "Mrrp miaouu prrrrr miaouuu, et même si je suis avec Nayou, mrrrow miaou toute seule sans papa et toi.",
+          "Du coup mrrp miaou à l'aéroport de Sainte-Mère pour venir moi aussi à Sofia. Mais feuuul ?! Y'a pas d'aéroport ici mia-miaou, tu le savais ?",
+          "Mrrp voulu faire du stop pour aller jusqu'à Paris, mais miaouu j'ai pas de pouce pour faire du stop !",
+          "Prrrr du coup je vais juste rester à la maison en t'attendant (sur le canapé, mrrp). Profite bien de ta fin de mobilité et aussi de papa.",
+          "Mia-miaouu hâte de te revoir maman, prrrr il y a plein de biscuits qui t'attendent à la maison !"
+        ],
+        signoff: "Chatment,",
+        signature: "Ava"
+      },
+      fr: {
+        label: "Langue : Français 🇫🇷",
+        sub: "Cliquer pour remettre en chat",
+        date: "Sainte-Mère, le 19 décembre 2026",
+        stamp: "TRADUCTION CERTIFIÉE • AVA",
+        salutation: "Chère Maman,",
+        paragraphs: [
+          "Tu me manques beaucoup beaucoup et même si je suis avec Nayou, je me sens seule sans papa et toi.",
+          "Du coup je suis allée à l'aéroport de Sainte-Mère pour venir moi aussi à Sofia. Mais y'a pas d'aéroport ici, tu le savais ?",
+          "J'ai voulu faire du stop pour aller jusqu'à Paris, mais j'ai pas de pouce pour faire du stop !",
+          "Du coup je vais juste rester à la maison en t'attendant. Profite de ta fin de mobilité et aussi de papa.",
+          "Hâte de te revoir maman, il y a plein de biscuits qui t'attendent à la maison."
+        ],
+        signoff: "Chatment,",
+        signature: "Ava"
+      }
+    };
+
+    let currentLang = "cat";
+
+    function renderLetter(lang) {
+      const data = LETTER_DATA[lang];
+      document.getElementById("lang-label").textContent = data.label;
+      document.getElementById("lang-sub").textContent = data.sub;
+      document.getElementById("letter-date").textContent = data.date;
+      document.getElementById("letter-stamp").textContent = data.stamp;
+
+      const paragraphsHtml = data.paragraphs
+        .map(p => `<p>${p}</p>`)
+        .join("");
+
+      document.getElementById("letter-content").innerHTML = `
+        <div class="letter-salutation">${data.salutation}</div>
+        ${paragraphsHtml}
+        <div class="letter-signoff">
+          <div>${data.signoff}</div>
+          <div class="letter-signature">
+            <span>${data.signature}</span>
+            <span class="paw-stamp" title="Empreinte certifiée d'Ava">🐾</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleLanguage() {
+      const sheet = document.getElementById("letter-sheet");
+      const tooltip = document.getElementById("lang-tooltip");
+      if (tooltip) {
+        tooltip.style.display = "none";
+      }
+
+      sheet.classList.add("switching");
+      setTimeout(() => {
+        currentLang = currentLang === "cat" ? "fr" : "cat";
+        renderLetter(currentLang);
+        sheet.classList.remove("switching");
+      }, 160);
+    }
+
+    // Initialisation en version Chat au chargement
+    renderLetter("cat");
+  </script>
+</body>
+</html>
