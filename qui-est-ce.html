@@ -137,6 +137,11 @@
       box-shadow: 0 8px 20px rgba(250, 204, 21, 0.28);
     }
 
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
     .btn-secondary {
       background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
@@ -192,6 +197,8 @@
       border-radius: 8px;
       overflow: hidden;
       background: #0f172a;
+      display: grid;
+      place-items: center;
     }
 
     .pick-img-wrap img {
@@ -311,7 +318,6 @@
       .board-grid { grid-template-columns: repeat(3, 1fr); gap: 10px 8px; }
     }
 
-    /* Logement en plastique dans le plateau */
     .slot {
       background: var(--board-deep);
       border-radius: 10px;
@@ -321,7 +327,6 @@
       cursor: pointer;
     }
 
-    /* Clapet 3D qui se rabat vers l'avant */
     .flap {
       width: 100%;
       position: relative;
@@ -355,6 +360,8 @@
       overflow: hidden;
       background: #0f172a;
       border: 1.5px solid rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
     }
 
     .photo-box img {
@@ -362,6 +369,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .img-fallback {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      color: #94a3b8;
     }
 
     .name-plate {
@@ -449,8 +462,7 @@
   </main>
 
   <script>
-    // Si tes fichiers sont en .jpeg, .png ou .JPG, change juste cette ligne :
-    const IMG_EXT = ".jpg";
+    const IMG_EXTENSIONS = [".jpg", ".jpeg", ".JPG", ".JPEG", ".png", ".webp"];
 
     const PEOPLE = [
       { name: "Loulou",   file: "IMG_0269" },
@@ -483,8 +495,26 @@
     let secretHidden = false;
     const eliminated = new Set();
 
-    function getImgSrc(person) {
-      return person.file + IMG_EXT;
+    function getImgSrc(person, extIndex = 0) {
+      return person.file + IMG_EXTENSIONS[extIndex];
+    }
+
+    function handleImgError(imgEl, personIndex) {
+      const attempt = Number(imgEl.dataset.extAttempt || 0);
+      const nextAttempt = attempt + 1;
+      if (nextAttempt < IMG_EXTENSIONS.length) {
+        imgEl.dataset.extAttempt = String(nextAttempt);
+        imgEl.src = getImgSrc(PEOPLE[personIndex], nextAttempt);
+      } else {
+        const parent = imgEl.parentElement;
+        imgEl.style.display = "none";
+        if (parent && !parent.querySelector(".img-fallback")) {
+          const span = document.createElement("span");
+          span.className = "img-fallback";
+          span.textContent = PEOPLE[personIndex].name.slice(0, 2).toUpperCase();
+          parent.appendChild(span);
+        }
+      }
     }
 
     function setTheme(color) {
@@ -499,7 +529,7 @@
       grid.innerHTML = PEOPLE.map((p, idx) => `
         <button type="button" class="pick-card" id="pick-${idx}" onclick="selectPerson(${idx})">
           <div class="pick-img-wrap">
-            <img src="${getImgSrc(p)}" alt="${escapeAttr(p.name)}" loading="lazy" />
+            <img src="${getImgSrc(p, 0)}" data-ext-attempt="0" onerror="handleImgError(this, ${idx})" alt="${escapeAttr(p.name)}" loading="lazy" />
           </div>
           <div class="pick-name">${escapeHtml(p.name)}</div>
         </button>
@@ -524,7 +554,12 @@
     function startGame() {
       if (selectedIndex === null) return;
       const secret = PEOPLE[selectedIndex];
-      document.getElementById("secret-img").src = getImgSrc(secret);
+      const secretImg = document.getElementById("secret-img");
+      secretImg.style.display = "block";
+      secretImg.dataset.extAttempt = "0";
+      secretImg.onerror = () => handleImgError(secretImg, selectedIndex);
+      secretImg.src = getImgSrc(secret, 0);
+
       document.getElementById("secret-name").textContent = secret.name;
       secretHidden = false;
       document.getElementById("secret-box").classList.remove("hidden-secret");
@@ -546,7 +581,7 @@
           <div class="flap">
             <div class="flap-front">
               <div class="photo-box">
-                <img src="${getImgSrc(p)}" alt="${escapeAttr(p.name)}" loading="lazy" />
+                <img src="${getImgSrc(p, 0)}" data-ext-attempt="0" onerror="handleImgError(this, ${idx})" alt="${escapeAttr(p.name)}" loading="lazy" />
               </div>
               <div class="name-plate">${escapeHtml(p.name)}</div>
             </div>
