@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qui est-ce ? — Jour 19</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --board-main: #2563eb;
+      --board-dark: #1d4ed8;
+      --board-deep: #1e3a8a;
+      --card-frame: #3b82f6;
+      --accent: #facc15;
+      --text-light: #f8fafc;
+    }
+
+    body.theme-red {
+      --board-main: #dc2626;
+      --board-dark: #b91c1c;
+      --board-deep: #7f1d1d;
+      --card-frame: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 15%, #1e293b 0%, #090d16 85%);
+      color: var(--text-light);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding-bottom: 48px;
+    }
+
+    .topbar {
+      background: rgba(9, 13, 22, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .team-switch {
+      display: flex;
+      gap: 6px;
+    }
+
+    .team-btn {
+      border: 2px solid transparent;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #ffffff;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .team-btn.blue { background: #2563eb; }
+    .team-btn.red { background: #dc2626; }
+    .team-btn.active {
+      border-color: #facc15;
+      transform: scale(1.05);
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 14px 0;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* ===== ÉCRAN DE SÉLECTION ===== */
+    .setup-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .setup-head h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+      margin-bottom: 6px;
+    }
+
+    .setup-head p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .setup-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .picker-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .picker-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .pick-card {
+      background: var(--board-dark);
+      border: 3px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 6px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pick-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .pick-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
+      transform: scale(1.03);
+    }
+
+    .pick-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    .pick-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pick-name {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    /* ===== BARRE DE JEU ===== */
+    .game-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .secret-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .secret-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      background: #1e293b;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .secret-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .secret-box.hidden-secret .secret-thumb img {
+      filter: blur(12px);
+      opacity: 0.35;
+    }
+
+    .secret-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+    }
+
+    .secret-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    .secret-box.hidden-secret .secret-name {
+      color: #64748b;
+    }
+
+    .game-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .remaining-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    /* ===== PLATEAU 3D QUI EST-CE ===== */
+    .board {
+      background: linear-gradient(180deg, var(--board-main) 0%, var(--board-dark) 100%);
+      border: 4px solid var(--board-deep);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        inset 0 2px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px 10px;
+      perspective: 1200px;
+    }
+
+    @media (max-width: 760px) {
+      .board-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .board-grid { grid-template-columns: repeat(3, 1fr); gap: 10px 8px; }
+    }
+
+    /* Logement en plastique dans le plateau */
+    .slot {
+      background: var(--board-deep);
+      border-radius: 10px;
+      padding: 4px;
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.45);
+      perspective: 700px;
+      cursor: pointer;
+    }
+
+    /* Clapet 3D qui se rabat vers l'avant */
+    .flap {
+      width: 100%;
+      position: relative;
+      transform-origin: bottom center;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.34, 1.35, 0.64, 1), opacity 0.35s ease;
+    }
+
+    .slot.down .flap {
+      transform: rotateX(-78deg) translateY(6px);
+      opacity: 0.45;
+    }
+
+    .flap-front {
+      background: var(--card-frame);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+      backface-visibility: hidden;
+    }
+
+    .photo-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .name-plate {
+      width: 100%;
+      background: #fefce8;
+      color: #0f172a;
+      border-radius: 4px;
+      padding: 3px 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hint-bottom {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body class="theme-blue">
+
+  <header class="topbar">
+    <div class="brand">🕵️ QUI EST-CE ? <span>• JOUR 19</span></div>
+    <div class="team-switch">
+      <button type="button" class="team-btn blue active" id="btn-blue" onclick="setTheme('blue')">Plateau Bleu</button>
+      <button type="button" class="team-btn red" id="btn-red" onclick="setTheme('red')">Plateau Rouge</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ÉCRAN 1 : CHOIX DU PERSONNAGE MYSTÈRE -->
+    <section class="screen active" id="screen-setup">
+      <div class="setup-head">
+        <h1>Choisis ton personnage mystère</h1>
+        <p>Clique sur la personne que l'autre doit deviner (sans montrer ton écran !).</p>
+        <div class="setup-actions">
+          <button type="button" class="btn-secondary" onclick="pickRandom()">🎲 Tirer au sort</button>
+          <button type="button" class="btn-primary" id="btn-start-game" onclick="startGame()" disabled>
+            Lancer la partie ›
+          </button>
+        </div>
+      </div>
+
+      <div class="picker-grid" id="picker-grid"></div>
+    </section>
+
+    <!-- ÉCRAN 2 : PLATEAU DE JEU 24 CASES -->
+    <section class="screen" id="screen-game">
+      <div class="game-bar">
+        <div class="secret-box" id="secret-box">
+          <div class="secret-thumb">
+            <img id="secret-img" src="" alt="Mon personnage secret" />
+          </div>
+          <div>
+            <div class="secret-label">Mon personnage</div>
+            <div class="secret-name" id="secret-name">—</div>
+          </div>
+          <button type="button" class="btn-secondary" style="padding: 6px 10px; font-size: 0.78rem;" onclick="toggleSecretVisibility()" id="btn-eye">
+            👁️ Masquer
+          </button>
+        </div>
+
+        <div class="game-stats">
+          <div class="remaining-pill" id="remaining-pill">24 debout</div>
+          <button type="button" class="btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="resetBoard()">Tout relever</button>
+          <button type="button" class="btn-primary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="backToSetup()">Nouvelle manche</button>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="board-grid" id="board-grid"></div>
+      </div>
+
+      <div class="hint-bottom">
+        Clique sur un personnage pour rabattre son clapet (reclique pour le relever).
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Si tes fichiers sont en .jpeg, .png ou .JPG, change juste cette ligne :
+    const IMG_EXT = ".jpg";
+
+    const PEOPLE = [
+      { name: "Loulou",   file: "IMG_0269" },
+      { name: "Mathilde", file: "IMG_0782" },
+      { name: "Paulo",    file: "IMG_1704" },
+      { name: "Angelou",  file: "IMG_1743" },
+      { name: "Lula",     file: "IMG_2418" },
+      { name: "Gaetan",   file: "IMG_2419" },
+      { name: "Romain",   file: "IMG_2420" },
+      { name: "Maxou",    file: "IMG_2421" },
+      { name: "Nono",     file: "IMG_2422" },
+      { name: "Guigui",   file: "IMG_2423" },
+      { name: "Malik",    file: "IMG_2424" },
+      { name: "Théo",     file: "IMG_2429" },
+      { name: "Unai",     file: "IMG_2431" },
+      { name: "Etienne",  file: "IMG_2596" },
+      { name: "Lou",      file: "IMG_2970" },
+      { name: "Mathieu",  file: "IMG_3005" },
+      { name: "Yohan",    file: "IMG_3109" },
+      { name: "Mattéo",   file: "IMG_5784" },
+      { name: "Ewen",     file: "IMG_5785" },
+      { name: "Léo",      file: "IMG_5809" },
+      { name: "Emma LH",  file: "IMG_5837" },
+      { name: "Cancan",   file: "IMG_6278" },
+      { name: "Lucie",    file: "IMG_8543" },
+      { name: "Emma LB",  file: "IMG_8591" }
+    ];
+
+    let selectedIndex = null;
+    let secretHidden = false;
+    const eliminated = new Set();
+
+    function getImgSrc(person) {
+      return person.file + IMG_EXT;
+    }
+
+    function setTheme(color) {
+      document.body.classList.toggle("theme-red", color === "red");
+      document.body.classList.toggle("theme-blue", color === "blue");
+      document.getElementById("btn-blue").classList.toggle("active", color === "blue");
+      document.getElementById("btn-red").classList.toggle("active", color === "red");
+    }
+
+    function buildPicker() {
+      const grid = document.getElementById("picker-grid");
+      grid.innerHTML = PEOPLE.map((p, idx) => `
+        <button type="button" class="pick-card" id="pick-${idx}" onclick="selectPerson(${idx})">
+          <div class="pick-img-wrap">
+            <img src="${getImgSrc(p)}" alt="${escapeAttr(p.name)}" loading="lazy" />
+          </div>
+          <div class="pick-name">${escapeHtml(p.name)}</div>
+        </button>
+      `).join("");
+    }
+
+    function selectPerson(idx) {
+      selectedIndex = idx;
+      document.querySelectorAll(".pick-card").forEach((c, i) => {
+        c.classList.toggle("selected", i === idx);
+      });
+      const btn = document.getElementById("btn-start-game");
+      btn.disabled = false;
+      btn.textContent = `Jouer avec ${PEOPLE[idx].name} ›`;
+    }
+
+    function pickRandom() {
+      const rand = Math.floor(Math.random() * PEOPLE.length);
+      selectPerson(rand);
+    }
+
+    function startGame() {
+      if (selectedIndex === null) return;
+      const secret = PEOPLE[selectedIndex];
+      document.getElementById("secret-img").src = getImgSrc(secret);
+      document.getElementById("secret-name").textContent = secret.name;
+      secretHidden = false;
+      document.getElementById("secret-box").classList.remove("hidden-secret");
+      document.getElementById("btn-eye").textContent = "👁️ Masquer";
+
+      eliminated.clear();
+      buildBoard();
+      updateRemaining();
+
+      document.getElementById("screen-setup").classList.remove("active");
+      document.getElementById("screen-game").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildBoard() {
+      const grid = document.getElementById("board-grid");
+      grid.innerHTML = PEOPLE.map((p, idx) => `
+        <div class="slot" id="slot-${idx}" onclick="toggleSlot(${idx})">
+          <div class="flap">
+            <div class="flap-front">
+              <div class="photo-box">
+                <img src="${getImgSrc(p)}" alt="${escapeAttr(p.name)}" loading="lazy" />
+              </div>
+              <div class="name-plate">${escapeHtml(p.name)}</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleSlot(idx) {
+      const slot = document.getElementById(`slot-${idx}`);
+      if (eliminated.has(idx)) {
+        eliminated.delete(idx);
+        slot.classList.remove("down");
+      } else {
+        eliminated.add(idx);
+        slot.classList.add("down");
+      }
+      updateRemaining();
+    }
+
+    function updateRemaining() {
+      const left = PEOPLE.length - eliminated.size;
+      document.getElementById("remaining-pill").textContent = `${left} debout`;
+    }
+
+    function resetBoard() {
+      eliminated.clear();
+      document.querySelectorAll(".slot").forEach(s => s.classList.remove("down"));
+      updateRemaining();
+    }
+
+    function toggleSecretVisibility() {
+      secretHidden = !secretHidden;
+      const box = document.getElementById("secret-box");
+      const btn = document.getElementById("btn-eye");
+      box.classList.toggle("hidden-secret", secretHidden);
+      btn.textContent = secretHidden ? "👁️ Afficher" : "👁️ Masquer";
+      document.getElementById("secret-name").textContent = secretHidden
+        ? "Masqué"
+        : PEOPLE[selectedIndex].name;
+    }
+
+    function backToSetup() {
+      document.getElementById("screen-game").classList.remove("active");
+      document.getElementById("screen-setup").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    buildPicker();
+  </script>
+</body>
+</html>
