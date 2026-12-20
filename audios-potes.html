@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Les vocaux des potes — Jour 23</title>
+  <title>Les vocaux des copains — Jour 23</title>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0b0f19;
-      --bg-grad: radial-gradient(circle at 50% 18%, #1e1b4b 0%, #0b0f19 75%);
-      --card-bg: rgba(20, 26, 46, 0.94);
-      --card-border: rgba(255, 255, 255, 0.12);
+      --bg-dark: #091814;
+      --bg-grad: radial-gradient(circle at 50% 14%, #1d3b2f 0%, #10241d 45%, #07110e 100%);
+      --card-bg: rgba(16, 33, 27, 0.94);
+      --card-border: rgba(251, 191, 36, 0.22);
       --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
+      --text-muted: #cbd5d1;
+      --accent: #facc15;
+      --crimson: #e11d48;
     }
 
     * {
@@ -31,6 +32,50 @@
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(255, 255, 255, 0.65), transparent),
+        radial-gradient(2.5px 2.5px at 28% 42%, rgba(254, 240, 138, 0.6), transparent),
+        radial-gradient(2px 2px at 74% 24%, rgba(255, 255, 255, 0.55), transparent),
+        radial-gradient(2.5px 2.5px at 88% 58%, rgba(254, 202, 202, 0.5), transparent),
+        radial-gradient(1.8px 1.8px at 42% 78%, rgba(255, 255, 255, 0.45), transparent),
+        radial-gradient(2px 2px at 63% 85%, rgba(254, 240, 138, 0.5), transparent);
+      z-index: 0;
+    }
+
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .flake {
+      position: absolute;
+      top: -12px;
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 0.9rem;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(108vh) translateX(24px); opacity: 0; }
+    }
+
+    .topbar, .intro, .stage {
+      position: relative;
+      z-index: 1;
     }
 
     .topbar {
@@ -46,9 +91,9 @@
       font-weight: 800;
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: #c7d2fe;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fde68a;
+      background: rgba(153, 27, 27, 0.42);
+      border: 1px solid rgba(251, 191, 36, 0.35);
       padding: 6px 14px;
       border-radius: 999px;
     }
@@ -56,9 +101,9 @@
     .counter-pill {
       font-size: 0.85rem;
       font-weight: 800;
-      color: #facc15;
-      background: rgba(250, 204, 21, 0.12);
-      border: 1px solid rgba(250, 204, 21, 0.3);
+      color: #fef08a;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.38);
       padding: 6px 14px;
       border-radius: 999px;
     }
@@ -72,6 +117,7 @@
       font-family: 'Fredoka', sans-serif;
       font-size: clamp(1.75rem, 5vw, 2.4rem);
       margin-bottom: 4px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
     }
 
     .intro p {
@@ -128,8 +174,8 @@
     }
 
     .voice-card.finale {
-      border-color: rgba(250, 204, 21, 0.35);
-      background: linear-gradient(180deg, rgba(38, 30, 56, 0.96) 0%, rgba(18, 22, 40, 0.98) 100%);
+      border-color: rgba(250, 204, 21, 0.55);
+      background: linear-gradient(180deg, rgba(88, 22, 34, 0.95) 0%, rgba(16, 33, 27, 0.98) 100%);
     }
 
     .voice-card.locked .lock-overlay {
@@ -155,7 +201,7 @@
       position: absolute;
       inset: 0;
       border-radius: 28px;
-      background: rgba(10, 14, 26, 0.72);
+      background: rgba(8, 20, 16, 0.8);
       backdrop-filter: blur(3px);
       flex-direction: column;
       align-items: center;
@@ -177,7 +223,7 @@
 
     .lock-text {
       font-size: 0.88rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
       max-width: 260px;
       line-height: 1.45;
     }
@@ -188,7 +234,7 @@
       border-radius: 999px;
       padding: 10px 18px;
       background: #facc15;
-      color: #0b0f19;
+      color: #091814;
       font-family: inherit;
       font-size: 0.85rem;
       font-weight: 800;
@@ -203,9 +249,9 @@
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(34, 197, 94, 0.16);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.35);
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
       opacity: 0;
       transform: scale(0.9);
       transition: opacity 0.25s ease, transform 0.25s ease;
@@ -222,7 +268,7 @@
       height: 96px;
       border-radius: 50%;
       padding: 4px;
-      background: var(--card-accent, linear-gradient(135deg, #38bdf8, #818cf8));
+      background: var(--card-accent, linear-gradient(135deg, #ef4444, #facc15));
       margin-bottom: 16px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
       transition: transform 0.3s ease;
@@ -241,12 +287,12 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: #13192c;
+      background: #10241d;
       display: grid;
       place-items: center;
       font-family: 'Fredoka', sans-serif;
       font-size: 2.2rem;
-      color: #ffffff;
+      color: #fef9c3;
     }
 
     .friend-name {
@@ -281,7 +327,7 @@
     }
 
     .voice-card.playing .wave-bars span {
-      background: var(--bar-color, #38bdf8);
+      background: var(--bar-color, #facc15);
       animation: bounceBar 0.9s ease-in-out infinite alternate;
     }
 
@@ -307,7 +353,7 @@
     .progress-bar-bg {
       width: 100%;
       height: 8px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       border-radius: 999px;
       overflow: hidden;
       cursor: pointer;
@@ -317,7 +363,7 @@
     .progress-bar-fill {
       height: 100%;
       width: 0%;
-      background: var(--card-accent, linear-gradient(90deg, #38bdf8, #a855f7));
+      background: var(--card-accent, linear-gradient(90deg, #ef4444, #facc15));
       border-radius: 999px;
       transition: width 0.1s linear;
     }
@@ -335,14 +381,14 @@
       height: 68px;
       border-radius: 50%;
       border: none;
-      background: var(--card-accent, linear-gradient(135deg, #38bdf8, #818cf8));
-      color: #090d16;
+      background: var(--card-accent, linear-gradient(135deg, #facc15, #f59e0b));
+      color: #091814;
       font-size: 1.5rem;
       font-weight: 800;
       display: grid;
       place-items: center;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 12px 28px rgba(250, 204, 21, 0.28);
       transition: transform 0.15s ease, filter 0.2s ease;
     }
 
@@ -370,8 +416,8 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
       font-size: 1.2rem;
       font-weight: 800;
@@ -398,7 +444,7 @@
       width: 9px;
       height: 9px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.26);
       border: none;
       cursor: pointer;
       transition: width 0.25s ease, background 0.25s ease;
@@ -406,7 +452,7 @@
 
     .dot.active {
       width: 24px;
-      background: #38bdf8;
+      background: #facc15;
     }
 
     .swipe-hint {
@@ -419,8 +465,8 @@
       margin-top: 14px;
       padding: 10px 16px;
       border-radius: 999px;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.35);
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.4);
       color: #86efac;
       font-size: 0.84rem;
       font-weight: 700;
@@ -430,13 +476,15 @@
 </head>
 <body>
 
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+
   <header class="topbar">
-    <div class="day-badge">Jour 23 • Vocaux</div>
-    <div class="counter-pill" id="slide-counter">1 / 12</div>
+    <div class="day-badge">🎄 Jour 23 • Vocaux</div>
+    <div class="counter-pill" id="slide-counter">1 / ?</div>
   </header>
 
   <div class="intro">
-    <h1>Messages des potes 🎙️</h1>
+    <h1>Messages des copains 🎙️</h1>
     <p>Fais glisser sur les côtés pour écouter tout le monde</p>
   </div>
 
@@ -451,7 +499,7 @@
       <button type="button" class="arrow-btn" id="next-btn" onclick="goToSlide(currentSlide + 1)" aria-label="Suivant">&rsaquo;</button>
     </div>
 
-    <div class="swipe-hint">👈 Swipe à gauche ou à droite 👉</div>
+    <div class="swipe-hint">❄️ Swipe à gauche ou à droite ❄️</div>
     <div class="done-banner" id="done-banner">✨ Tu as tout écouté, y compris le mot de la fin !</div>
   </main>
 
@@ -460,25 +508,28 @@
   <script>
     const AUDIO_DIR = "";
 
+    // Mets true quand tu auras ajouté les derniers vocaux pour afficher les comptes exacts
+    const TOTAL_COUNT_KNOWN = false;
+
     const FRIENDS_AUDIOS = [
-      { name: "Mathilde", file: "11.mp3", gradient: "linear-gradient(135deg, #38bdf8, #6366f1)", barColor: "#38bdf8" },
-      { name: "Lou",      file: "12.mp3", gradient: "linear-gradient(135deg, #f472b6, #a855f7)", barColor: "#f472b6" },
-      { name: "Mathieu",  file: "13.mp3", gradient: "linear-gradient(135deg, #34d399, #059669)", barColor: "#34d399" },
-      { name: "Angel",    file: "14.mp3", gradient: "linear-gradient(135deg, #fbbf24, #f97316)", barColor: "#fbbf24" },
-      { name: "Candice",  file: "15.mp3", gradient: "linear-gradient(135deg, #a78bfa, #ec4899)", barColor: "#a78bfa" },
-      { name: "Emma LB",  file: "16.mp3", gradient: "linear-gradient(135deg, #2dd4bf, #3b82f6)", barColor: "#2dd4bf" },
-      { name: "Malik",    file: "17.mp3", gradient: "linear-gradient(135deg, #fb7185, #e11d48)", barColor: "#fb7185" },
-      { name: "Ewen",     file: "18.mp3", gradient: "linear-gradient(135deg, #60a5fa, #06b6d4)", barColor: "#60a5fa" },
-      { name: "Léonie",   file: "19.mp3", gradient: "linear-gradient(135deg, #f59e0b, #ef4444)", barColor: "#f59e0b" },
-      { name: "Emma LH",  file: "20.mp3", gradient: "linear-gradient(135deg, #c084fc, #6366f1)", barColor: "#c084fc" },
-      { name: "Romane",   file: "21.mp3", gradient: "linear-gradient(135deg, #4ade80, #14b8a6)", barColor: "#4ade80" }
+      { name: "Mathilde", file: "11.mp3", gradient: "linear-gradient(135deg, #ef4444, #f97316)", barColor: "#fb7185" },
+      { name: "Lou",      file: "12.mp3", gradient: "linear-gradient(135deg, #10b981, #facc15)", barColor: "#4ade80" },
+      { name: "Mathieu",  file: "13.mp3", gradient: "linear-gradient(135deg, #e11d48, #fbbf24)", barColor: "#facc15" },
+      { name: "Angel",    file: "14.mp3", gradient: "linear-gradient(135deg, #059669, #34d399)", barColor: "#34d399" },
+      { name: "Candice",  file: "15.mp3", gradient: "linear-gradient(135deg, #dc2626, #f472b6)", barColor: "#f472b6" },
+      { name: "Emma LB",  file: "16.mp3", gradient: "linear-gradient(135deg, #16a34a, #fde047)", barColor: "#fde047" },
+      { name: "Malik",    file: "17.mp3", gradient: "linear-gradient(135deg, #b91c1c, #f59e0b)", barColor: "#fbbf24" },
+      { name: "Ewen",     file: "18.mp3", gradient: "linear-gradient(135deg, #0d9488, #fbbf24)", barColor: "#2dd4bf" },
+      { name: "Léonie",   file: "19.mp3", gradient: "linear-gradient(135deg, #e11d48, #fecdd3)", barColor: "#fda4af" },
+      { name: "Emma LH",  file: "20.mp3", gradient: "linear-gradient(135deg, #15803d, #86efac)", barColor: "#86efac" },
+      { name: "Romane",   file: "21.mp3", gradient: "linear-gradient(135deg, #d97706, #fef08a)", barColor: "#fef08a" }
     ];
 
     const FINALE_AUDIO = {
       name: "Mattéo",
-      sub: "Le mot de la fin",
+      sub: "Le mot de la fin 🎄",
       file: "Dernier.mp3",
-      gradient: "linear-gradient(135deg, #facc15, #f59e0b)",
+      gradient: "linear-gradient(135deg, #facc15, #dc2626)",
       barColor: "#facc15",
       isFinale: true
     };
@@ -490,6 +541,18 @@
     let playingIndex = -1;
     const listenedSet = new Set();
     const audioEl = document.getElementById("voice-player");
+
+    function spawnSnow() {
+      const layer = document.getElementById("snow-layer");
+      const flakes = 18;
+      layer.innerHTML = Array.from({ length: flakes }, (_, i) => {
+        const left = (i * 5.7) % 100;
+        const duration = 8 + (i % 6) * 2.1;
+        const delay = -(i % 7) * 1.6;
+        const size = 0.72 + (i % 4) * 0.14;
+        return `<span class="flake" style="left:${left}%;animation-duration:${duration}s;animation-delay:${delay}s;font-size:${size}rem;">❄</span>`;
+      }).join("");
+    }
 
     function areAllFriendsListened() {
       for (let i = 0; i < FRIENDS_AUDIOS.length; i++) {
@@ -504,6 +567,15 @@
         if (!listenedSet.has(i)) count++;
       }
       return count;
+    }
+
+    function formatLockMessage(remaining) {
+      if (!TOTAL_COUNT_KNOWN) {
+        return "Écoute d'abord tous les vocaux des copains pour débloquer le mien.";
+      }
+      return remaining === 1
+        ? "Écoute d'abord le dernier vocal des copains pour débloquer le mien."
+        : `Écoute d'abord les ${remaining} vocaux des copains pour débloquer le mien.`;
     }
 
     function jumpToNextUnlistenedFriend() {
@@ -525,13 +597,14 @@
     function buildCarousel() {
       const track = document.getElementById("track");
       const dots = document.getElementById("dots");
+      const totalFriendsLabel = TOTAL_COUNT_KNOWN ? String(FRIENDS_AUDIOS.length) : "?";
 
       track.innerHTML = AUDIOS.map((item, idx) => {
         const isFinale = Boolean(item.isFinale);
         const isLocked = isFinale && !areAllFriendsListened();
         const remaining = getRemainingFriendsCount();
         const displayNumber = idx + 1;
-        const subText = item.sub || `Vocal ${displayNumber} / ${FRIENDS_AUDIOS.length}`;
+        const subText = item.sub || `Vocal ${displayNumber}/${totalFriendsLabel}`;
 
         return `
           <div class="slide">
@@ -542,7 +615,7 @@
                 <div class="lock-icon">🔒</div>
                 <div class="lock-title">Vocal verrouillé</div>
                 <div class="lock-text" id="lock-msg-${idx}">
-                  Écoute d'abord les ${remaining} vocal${remaining > 1 ? "aux" : ""} des potes pour débloquer le mien.
+                  ${escapeHtml(formatLockMessage(remaining))}
                 </div>
                 <button type="button" class="lock-btn" onclick="jumpToNextUnlistenedFriend()">
                   Aller au vocal suivant
@@ -551,7 +624,7 @@
 
               <div class="card-content">
                 <div class="avatar-ring">
-                  <div class="avatar-inner">${isFinale ? "💛" : escapeHtml(item.name.charAt(0).toUpperCase())}</div>
+                  <div class="avatar-inner">${isFinale ? "🎄" : escapeHtml(item.name.charAt(0).toUpperCase())}</div>
                 </div>
 
                 <div class="friend-name">${escapeHtml(item.name)}</div>
@@ -603,13 +676,14 @@
         card.classList.add("locked");
         const remaining = getRemainingFriendsCount();
         if (msg) {
-          msg.textContent = `Écoute d'abord les ${remaining} vocal${remaining > 1 ? "aux" : ""} des potes pour débloquer le mien.`;
+          msg.textContent = formatLockMessage(remaining);
         }
       }
     }
 
     function updateNavUI() {
-      document.getElementById("slide-counter").textContent = `${currentSlide + 1} / ${AUDIOS.length}`;
+      const totalLabel = TOTAL_COUNT_KNOWN ? String(AUDIOS.length) : "?";
+      document.getElementById("slide-counter").textContent = `${currentSlide + 1} / ${totalLabel}`;
       document.getElementById("prev-btn").disabled = currentSlide === 0;
       document.getElementById("next-btn").disabled = currentSlide === AUDIOS.length - 1;
 
@@ -771,6 +845,7 @@
         .replace(/"/g, "&quot;");
     }
 
+    spawnSnow();
     buildCarousel();
   </script>
 </body>
