@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lettre Louise — Jour 24</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grad: radial-gradient(circle at 50% 12%, #244738 0%, #10241d 52%, #07110e 100%);
+      --paper-bg: #fbf6ea;
+      --paper-border: rgba(250, 204, 21, 0.45);
+      --ink: #241d18;
+      --ink-soft: #5c5046;
+      --gold: #eab308;
+      --crimson: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-grad);
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding-bottom: 64px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .flake {
+      position: absolute;
+      top: -14px;
+      color: rgba(255, 255, 255, 0.45);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(108vh) translateX(22px); opacity: 0; }
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 1;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(7, 17, 14, 0.65);
+      border-bottom: 1px solid rgba(250, 204, 21, 0.18);
+    }
+
+    .day-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(153, 27, 27, 0.45);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .back-link {
+      color: #fef08a;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 34px 18px 0;
+    }
+
+    .letter-card {
+      background: var(--paper-bg);
+      color: var(--ink);
+      border: 2px solid var(--paper-border);
+      border-radius: 24px;
+      padding: clamp(28px, 6vw, 54px);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 8px rgba(185, 28, 28, 0.06);
+      position: relative;
+    }
+
+    .seal {
+      position: absolute;
+      top: -18px;
+      right: 28px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #dc2626, #7f1d1d);
+      border: 2px solid #fde047;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .letter-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.7rem, 4.5vw, 2.3rem);
+      color: #1c1917;
+      margin-bottom: 26px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(185, 28, 28, 0.25);
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.32rem, 2.6vw, 1.56rem);
+      line-height: 1.65;
+      font-weight: 500;
+    }
+
+    .letter-body p {
+      margin-bottom: 22px;
+    }
+
+    .salutation {
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .signoff {
+      margin-top: 30px;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .signoff .name {
+      font-style: normal;
+      font-weight: 700;
+      font-size: 1.15em;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="day-pill">🎄 Jour 24 • Noël</div>
+    <a class="back-link" href="index.html">‹ Calendrier</a>
+  </header>
+
+  <main class="wrap">
+    <article class="letter-card">
+      <div class="seal" aria-hidden="true">🎄</div>
+      <div class="letter-tag">24 décembre</div>
+      <h1>Lettre Louise</h1>
+
+      <div class="letter-body">
+        <p class="salutation">Louise,</p>
+
+        <p>Je ne sais pas où est-ce que tu seras exactement quand tu liras cette lettre mais j'espère que tu es dans un super pour Noël. C'est sûrement ton premier noël sans ta famille mais elle est présente dans ta tête et dans ton cœur donc c'est comme si tu étais avec eux.</p>
+
+        <p>Nos mobis respectives touchent bientôt à leur fin et on sera réuni d'ici quelque semaine. On aura passé cette étape avec brio et tu ne peux savoir à quel point j'ai hâte de te retrouver enfin si je pense que tu sais car tu meurs d'envie de me voir je suppose.</p>
+
+        <p>Je te promets de faire en sorte de profiter de chaque instant, de chaque activité et même de chaque microseconde à tes côtés car ça m'a manqué.</p>
+
+        <p>Tu retrouveras également bientôt le chat !! Et je pense que tu auras beaucoup de choses à lui raconter et pareil de son côté. Elle te racontera comment elle s'est comportée comme un ange en toute circonstance depuis ton départ.</p>
+
+        <p>Il nous reste encore des étapes avant d'arriver à celle où l'on habite sous le même toit mais je te promets de squatter ton chez toi à Rennes pour te donner un avant goût de ce bonheur.</p>
+
+        <p>Je vais économiser mes paroles pour te les garder pour quand on se reverra.</p>
+
+        <p>Je t'aime énormément Louise. Je suis fier et heureux d'être à tes côtés.</p>
+
+        <div class="signoff">
+          <div>Amoureusement,</div>
+          <div class="name">Mattéo</div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const layer = document.getElementById("snow-layer");
+    layer.innerHTML = Array.from({ length: 18 }, (_, i) => {
+      const left = (i * 5.7) % 100;
+      const duration = 8 + (i % 6) * 2.1;
+      const delay = -(i % 7) * 1.6;
+      const size = 0.75 + (i % 4) * 0.14;
+      return `<span class="flake" style="left:${left}%;animation-duration:${duration}s;animation-delay:${delay}s;font-size:${size}rem;">❄</span>`;
+    }).join("");
+  </script>
+</body>
+</html>
